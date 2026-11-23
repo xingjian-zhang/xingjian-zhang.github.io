@@ -168,7 +168,8 @@
       yaw = clamp((world.mx - (world.rect.left + ORIGIN_X + look.x * UNIT)) / 420, -.6, .6);
       pitch = clamp((world.my - (world.rect.top + EDGE - 22)) / 600, -.22, .26);
     }
-    const follow = Math.min(1, dt * (look.bold ? 7 : 4.5)); // Kiki follows a beat later
+    // Kiki follows a beat later. With reduced motion the heads take each pointer position at once, with no easing.
+    const follow = world.track && reducedMotion.matches ? 1 : Math.min(1, dt * (look.bold ? 7 : 4.5));
     cat.yaw = lerp(cat.yaw, yaw * awake, follow);
     cat.pitch = lerp(cat.pitch, lerp(.3, pitch, awake), follow);
     cat.happy = lerp(cat.happy, cat.over && awake > .5 ? 1 : 0, Math.min(1, dt * 8));
@@ -242,7 +243,7 @@
     const idle = (performance.now() - world.lastMove) / 1000;
     world.rect = canvas.getBoundingClientRect();
     world.wantAwake = reducedMotion.matches || idle < (world.night ? 5 : 25) ? 1 : 0;
-    world.track = world.mx !== null && idle < 4 && !reducedMotion.matches;
+    world.track = world.mx !== null && idle < 4; // the heads follow the pointer even with reduced motion
     depth.fill(-Infinity);
     cats.forEach((cat) => { update(cat, dt, t); draw(cat, t); });
     cats.forEach((cat) => overlays(cat, t));
@@ -261,7 +262,8 @@
   window.addEventListener('pointermove', (event) => {
     world.mx = event.clientX; world.my = event.clientY;
     const rect = canvas.getBoundingClientRect();
-    if (!world.night || Math.hypot(event.clientX - (rect.left + rect.width / 2), event.clientY - (rect.top + EDGE - 20)) < 280) world.lastMove = performance.now();
+    // At night only a nearby pointer wakes them; with reduced motion they never sleep, so any pointer counts.
+    if (!world.night || reducedMotion.matches || Math.hypot(event.clientX - (rect.left + rect.width / 2), event.clientY - (rect.top + EDGE - 20)) < 280) world.lastMove = performance.now();
     const over = event.pointerType === 'touch' ? null : catAt(event.clientX, event.clientY);
     cats.forEach((cat) => { cat.over = cat === over; });
     if (pointing !== Boolean(over)) { pointing = Boolean(over); document.documentElement.style.cursor = pointing ? 'pointer' : ''; }
