@@ -149,9 +149,9 @@
   }
 
   // --- behaviour ---
+  // The kittens are a small in-place sprite and stay fully animated under prefers-reduced-motion, by choice.
   const lerp = (a, b, k) => a + (b - a) * k;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const GRAVITY = 17, POP_PEAK = 3.2 * 3.2 / (2 * GRAVITY); // a click hops the head this high, about 8px
   const world = { night: false, lastMove: performance.now(), mx: null, my: null, rect: null, wantAwake: 1, track: false };
   const cats = LOOKS.map((look, index) => ({
@@ -168,8 +168,7 @@
       yaw = clamp((world.mx - (world.rect.left + ORIGIN_X + look.x * UNIT)) / 420, -.6, .6);
       pitch = clamp((world.my - (world.rect.top + EDGE - 22)) / 600, -.22, .26);
     }
-    // Kiki follows a beat later. With reduced motion the heads take each pointer position at once, with no easing.
-    const follow = world.track && reducedMotion.matches ? 1 : Math.min(1, dt * (look.bold ? 7 : 4.5));
+    const follow = Math.min(1, dt * (look.bold ? 7 : 4.5)); // Kiki follows a beat later
     cat.yaw = lerp(cat.yaw, yaw * awake, follow);
     cat.pitch = lerp(cat.pitch, lerp(.3, pitch, awake), follow);
     cat.happy = lerp(cat.happy, cat.over && awake > .5 ? 1 : 0, Math.min(1, dt * 8));
@@ -178,7 +177,7 @@
     cat.trust = clamp(cat.trust + (cat.over ? dt * 1.5 : -dt * .06), look.bold, 1); // petting brings Kiki all the way up
     cat.roll = lerp(cat.roll, lerp(look.tailSide * -.24, Math.sin(t * 9) * .07 * cat.happy, awake), Math.min(1, dt * 6));
     // The tail keeps its own clock, so slowing down for sleep eases the swing instead of jumping its phase.
-    if (!reducedMotion.matches) cat.wag += dt * (1 + awake * 1.2);
+    cat.wag += dt * (1 + awake * 1.2);
     cat.pop += cat.popV * dt; cat.popV -= GRAVITY * dt;
     if (cat.pop < 0) { cat.pop = 0; cat.popV = 0; }
     cat.nextBlink -= dt;
@@ -242,8 +241,8 @@
   function frame(dt, t) {
     const idle = (performance.now() - world.lastMove) / 1000;
     world.rect = canvas.getBoundingClientRect();
-    world.wantAwake = reducedMotion.matches || idle < (world.night ? 5 : 25) ? 1 : 0;
-    world.track = world.mx !== null && idle < 4; // the heads follow the pointer even with reduced motion
+    world.wantAwake = idle < (world.night ? 5 : 25) ? 1 : 0;
+    world.track = world.mx !== null && idle < 4;
     depth.fill(-Infinity);
     cats.forEach((cat) => { update(cat, dt, t); draw(cat, t); });
     cats.forEach((cat) => overlays(cat, t));
@@ -262,8 +261,7 @@
   window.addEventListener('pointermove', (event) => {
     world.mx = event.clientX; world.my = event.clientY;
     const rect = canvas.getBoundingClientRect();
-    // At night only a nearby pointer wakes them; with reduced motion they never sleep, so any pointer counts.
-    if (!world.night || reducedMotion.matches || Math.hypot(event.clientX - (rect.left + rect.width / 2), event.clientY - (rect.top + EDGE - 20)) < 280) world.lastMove = performance.now();
+    if (!world.night || Math.hypot(event.clientX - (rect.left + rect.width / 2), event.clientY - (rect.top + EDGE - 20)) < 280) world.lastMove = performance.now();
     const over = event.pointerType === 'touch' ? null : catAt(event.clientX, event.clientY);
     cats.forEach((cat) => { cat.over = cat === over; });
     if (pointing !== Boolean(over)) { pointing = Boolean(over); document.documentElement.style.cursor = pointing ? 'pointer' : ''; }
@@ -273,7 +271,7 @@
     const cat = catAt(event.clientX, event.clientY);
     if (!cat) return;
     // A click mid-hop only tops the hop back up to its usual peak, so fast clicks cannot stack.
-    if (!reducedMotion.matches) cat.popV = Math.sqrt(2 * GRAVITY * Math.max(0, POP_PEAK - cat.pop));
+    cat.popV = Math.sqrt(2 * GRAVITY * Math.max(0, POP_PEAK - cat.pop));
     cat.heart = 1.4; cat.trust = 1; world.lastMove = performance.now();
     wake();
   }, { passive: true });
@@ -291,11 +289,9 @@
   function loop(now) {
     const dt = Math.min((now - last) / 1000, .05);
     last = now;
-    if (!reducedMotion.matches) clock += dt;
-    frame(reducedMotion.matches ? .05 : dt, clock);
-    // With reduced motion the scene is redrawn only while something is changing.
-    const settling = cats.some((cat) => cat.over || cat.heart > 0 || cat.tag > .02);
-    running = visible && !document.hidden && (!reducedMotion.matches || settling);
+    clock += dt;
+    frame(dt, clock);
+    running = visible && !document.hidden;
     if (running) requestAnimationFrame(loop);
   }
   function wake() {
@@ -306,7 +302,6 @@
   new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); }).observe(canvas);
   document.addEventListener('visibilitychange', wake);
-  reducedMotion.addEventListener('change', wake);
   world.night = null;
   readTheme();
 })();

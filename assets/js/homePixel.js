@@ -4,7 +4,6 @@
  * assets/css/home-pixel.css.
  */
 (() => {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const SVG = 'http://www.w3.org/2000/svg';
 
   // ---- 12x12 sprites, drawn in the same row-string style as the cats' font.
@@ -78,7 +77,7 @@
     let lastY = window.scrollY;
     let queued = false;
     window.addEventListener('scroll', () => {
-      if (queued || reducedMotion.matches) return;
+      if (queued) return;
       queued = true;
       requestAnimationFrame(() => {
         queued = false;
