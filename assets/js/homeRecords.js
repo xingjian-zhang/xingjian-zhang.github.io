@@ -75,15 +75,27 @@
     // The front record is hidden only where the crate runs off the foot of the page.
     const edge = ahead ? ahead.querySelector('img').getBoundingClientRect().top : board.getBoundingClientRect().bottom;
     const hidden = Math.max(0, small.bottom - edge);
-    const cut = (hidden / small.height) * 100;
+    const box = fly.getBoundingClientRect();
     // Scaled in depth too, or a small copy would keep its full thickness and turn.
-    const at = (x, y, size) => `translate(${x}px, ${y}px) scale3d(${size}, ${size}, ${size})`;
-    const whole = 'inset(-100vmax -100vmax 0% -100vmax)';
-    return [
-      { transform: at(dx, dy, scale), clipPath: `inset(-100vmax -100vmax ${cut}% -100vmax)`, easing: 'cubic-bezier(.3, 0, .4, 1)' },
-      { transform: at(dx, dy - hidden, scale), clipPath: whole, offset: hidden ? .34 : 0, easing: 'cubic-bezier(.4, 0, .1, 1)' },
-      { transform: at(0, 0, 1), clipPath: whole },
-    ];
+    const at = (x, y, size) => `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale3d(${size.toFixed(4)}, ${size.toFixed(4)}, ${size.toFixed(4)})`;
+    // One movement, not two: the pull upward is at its quickest at the start and has
+    // died away by halfway, while the carry to the middle sets in gently underneath
+    // it, so the path bends from one into the other without a pause. The cut follows
+    // the line the record is hidden behind for as long as any of it is still below.
+    const frames = [];
+    const COUNT = 32;
+    for (let index = 0; index <= COUNT; index += 1) {
+      const t = index / COUNT;
+      const a = Math.min(1, t / .55), b = Math.max(0, (t - .08) / .92);
+      const lift = 1 - Math.pow(1 - a, 3);
+      const carry = b * b * b * (b * (b * 6 - 15) + 10);
+      const y0 = dy - hidden * lift;
+      const x = dx * (1 - carry), y = y0 * (1 - carry), size = scale + (1 - scale) * carry;
+      const bottom = cy + y + (box.height / 2) * size;
+      const cut = Math.max(0, ((bottom - edge) / (box.height * size)) * 100);
+      frames.push({ transform: at(x, y, size), clipPath: `inset(-100vmax -100vmax ${cut.toFixed(3)}% -100vmax)`, offset: t, easing: 'linear' });
+    }
+    return frames;
   }
 
   // A clipped box is drawn flat, so the copy lies flat for as long as it is in flight
@@ -91,7 +103,8 @@
   // record must turn in depth.
   function travel(back) {
     const flight = fly.animate(steps(), {
-      duration: back ? 440 : 600,
+      duration: back ? 460 : 620,
+      easing: 'cubic-bezier(.3, 0, .25, 1)',
       direction: back ? 'reverse' : 'normal',
       fill: 'both',
     });

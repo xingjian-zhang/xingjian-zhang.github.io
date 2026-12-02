@@ -42,8 +42,12 @@ export async function ready(page) {
     );
   await page.evaluate(async () => {
     await document.fonts.ready;
+    // A lazy image far below the fold has not been asked for yet, and WebKit will
+    // not settle decode() on it until it is.
     await Promise.all(
-      [...document.images].map((img) => img.decode().catch(() => {})),
+      [...document.images]
+        .filter((img) => img.loading !== 'lazy' || img.complete)
+        .map((img) => img.decode().catch(() => {})),
     );
   });
   await page.mouse.move(-1, -1);
