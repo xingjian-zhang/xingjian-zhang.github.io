@@ -1,0 +1,400 @@
+/*
+ * Records (homepage only). Loaded after home-pixel.css.
+ *
+ * A crate of records seen from the front: they stand one behind another, the front one
+ * showing its whole cover and each one behind it a strip of its top, a little higher
+ * and a little smaller. The record under the mouse rises a little out of the crate.
+ * Pressing one draws it out and holds it up in the inspector, where its disc slides
+ * out of the sleeve (homeRecords.js).
+ *
+ * The crate stands in the middle at the very foot of the page and runs on below it:
+ * only its upper part is on the page (the strips, and --show of the front cover), and
+ * the rest is cut off at the page's bottom edge.
+ *
+ * --n is how many records there are and --d how far back one stands (0 is the front).
+ * Transitions are marked !important because styles.css cuts every transition short
+ * under prefers-reduced-motion, and here they are kept by choice.
+ */
+
+.records-note {
+  margin: 44px 0 0;
+  font: var(--type-meta);
+  font-size: 12.5px;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  text-align: center;
+  color: var(--muted-2);
+  opacity: .8;
+}
+
+.records {
+  --size: min(280px, 64vw);
+  --step: 7px;
+  --show: .22;
+  --foot: 48px;
+  position: relative;
+  width: var(--size);
+  /* --rise is the room above the crate for a record rising under the mouse. */
+  --rise: 16px;
+  height: calc(var(--rise) + var(--size) * var(--show) + (var(--n) - 1) * var(--step));
+  /* The bottom margin takes back the space the page keeps under its last section. */
+  margin: -4px auto calc(var(--foot, 0px) * -1);
+  padding: 0;
+  list-style: none;
+  /* Cut off at the foot, and what is cut off adds nothing to the page's length. */
+  overflow-x: visible;
+  overflow-y: clip;
+}
+
+.record {
+  position: absolute;
+  z-index: calc(100 - var(--d));
+  top: calc(var(--rise) + (var(--n) - 1) * var(--step));
+  left: 0;
+  width: 100%;
+  transform-origin: 50% 0;
+  transform: translateY(calc(var(--d) * var(--step) * -1)) scale(calc(1 - var(--d) * .012));
+  transition: translate .22s cubic-bezier(.3, 0, .2, 1) !important;
+}
+
+/*
+ * The record under the mouse rises. Which one that is goes by where the mouse is over
+ * the crate as it stands (homeRecords.js), not by what is drawn under it: a risen
+ * record covers the strips of the ones behind it, and would otherwise keep the mouse
+ * from ever reaching them.
+ */
+.record.is-up { translate: 0 -12px; }
+
+.record-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--c);
+  cursor: pointer;
+  touch-action: manipulation;
+  /* A hairline round the sleeve, and the shade it casts on the one behind it. */
+  box-shadow: 0 0 0 .5px rgba(22, 20, 15, .3), 0 -2px 6px rgba(22, 20, 15, .2);
+}
+
+:root[data-theme="dark"] .record-button {
+  box-shadow: 0 0 0 .5px rgba(255, 236, 208, .22), 0 -2px 6px rgba(0, 0, 0, .5);
+}
+
+/* Further back, less light reaches a sleeve. */
+.record-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(calc(1 - var(--d) * .018));
+}
+
+/* The inspector animates the drawn-out copy; the original waits out of sight. */
+.record.is-lifted .record-button { opacity: 0; }
+
+/* ---- Faces: the part of a record that is picked up ---- */
+
+.pin-face {
+  position: relative;
+  display: block;
+  isolation: isolate;
+}
+
+/* Until the cover has loaded the sleeve is a plain card of its colour. */
+.pin-face img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--c);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pin-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/*
+ * ---- Inspector ----
+ *
+ * Its transitions are marked !important because styles.css cuts every transition short
+ * under prefers-reduced-motion, and here they are kept by choice: without them the
+ * backdrop, the caption, the shadow and a record's disc all arrive in a single frame.
+ */
+
+.inspect {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: rgba(18, 16, 12, 0);
+  color: #f3efe6;
+  transition: background-color .35s ease !important;
+}
+
+.inspect[open] { display: grid; }
+.inspect::backdrop { background: transparent; }
+
+.inspect.is-in { background: rgba(18, 16, 12, .9); }
+
+/* A pool of warm light behind the item, so it sits in a lit spot rather than a void. */
+.inspect::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    70vmin 70vmin at 50% 44%,
+    rgba(150, 120, 80, .3),
+    rgba(150, 120, 80, 0) 70%
+  );
+  opacity: 0;
+  transition: opacity .35s ease !important;
+}
+
+.inspect.is-in::before { opacity: 1; }
+
+.inspect-bar {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 0 20px;
+  font: var(--type-meta);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 230, .6);
+}
+
+.inspect-hint-mouse { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .inspect-hint-mouse { display: inline; }
+  .inspect-hint-touch { display: none; }
+}
+
+.inspect-close {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #f3efe6;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.inspect-close:hover,
+.inspect-close:focus-visible { background: rgba(243, 239, 230, .14); }
+
+.inspect-bar,
+.inspect-caption {
+  opacity: 0;
+  transition: opacity .3s ease, transform .3s ease !important;
+}
+
+.inspect-caption { transform: translateY(8px); }
+
+.inspect.is-in .inspect-bar,
+.inspect.is-in .inspect-caption {
+  opacity: 1;
+  transform: none;
+}
+
+.inspect-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 60px 24px 12px;
+  /* A long lens: with the eye well back, a small turn is enough to show a side. */
+  perspective: 1500px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.inspect-fly,
+.inspect-tilt { transform-style: preserve-3d; }
+
+/*
+ * The picked-up copy. --ar is the record's width / height. --d is
+ * how thick the thing is, and --rest-x and --rest-y are the tilt in degrees that it
+ * settles at when nothing pulls on it (the script reads them).
+ */
+.inspect-tilt {
+  --wide: min(78vw, 460px, calc(50dvh * var(--ar, 1)));
+  --cell: calc(var(--wide) / var(--w, 20));
+  --d: 0px;
+  --rest-x: 0;
+  --rest-y: 0;
+  position: relative;
+  will-change: transform;
+}
+
+.inspect .pin-face { width: var(--wide); }
+
+/*
+ * Up close the surface is matte card. It has no sheen and next to no bright edge; the
+ * light shows only as shade, which gathers toward the corner furthest from the light
+ * as the face turns away from it (--shade, from 0 to 1).
+ */
+.inspect .pin-face::after {
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .1), inset -1px -1px 0 rgba(0, 0, 0, .2);
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, .05),
+      rgba(255, 255, 255, 0) 40%,
+      rgba(0, 0, 0, 0) 48%,
+      rgba(0, 0, 0, calc(.06 + var(--shade, 0) * .2))
+    );
+}
+
+/*
+ * Its shadow lies on a plane behind it, and slides opposite the tilt as if the light
+ * stayed put. It grows as the copy leaves the wall rather than arriving all at once.
+ */
+.inspect-shadow {
+  position: absolute;
+  inset: 1%;
+  background: rgba(0, 0, 0, .8);
+  filter: blur(24px);
+  transform: translate3d(var(--sx, 0px), var(--sy, 22px), calc(-12px - var(--d)));
+  opacity: 0;
+  transition: opacity .3s ease !important;
+}
+
+.inspect.is-in .inspect-shadow { opacity: 1; }
+
+/*
+ * (The wall behind is dimmed, not blurred. Without a fast GPU a blur over the whole
+ * window was most of the cost of every frame.)
+ */
+
+/*
+ * A record up close: the sleeve is --wide across and the face has room to its right
+ * for the disc, which waits inside the sleeve and slides part-way out once the record
+ * has been picked up. Turning the disc by --turn swings the light across its grooves
+ * with the tilt; nothing else on it shows that it has turned.
+ */
+.inspect-tilt.pin-record { --wide: min(54vw, 440px, 50dvh); }
+
+.inspect .pin-record .pin-face {
+  width: calc(var(--wide) * 1.44);
+  padding-right: calc(var(--wide) * .44);
+  /* The empty corners beside the disc are not part of the record. */
+  pointer-events: none;
+}
+
+/* The sleeve's shadow stops at the sleeve; the disc brings its own as it comes out. */
+.pin-record > .inspect-shadow { right: calc(var(--wide) * .44); }
+
+.inspect .pin-record .pin-face img {
+  pointer-events: auto;
+  /* The sleeve's mouth shades the disc. */
+  box-shadow: 2px 0 6px rgba(0, 0, 0, .7);
+}
+
+.inspect .pin-record .pin-face::after { right: calc(var(--wide) * .44); }
+
+.inspect .pin-record .pin-face::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3%;
+  left: calc(var(--wide) * .03);
+  width: calc(var(--wide) * .94);
+  height: 94%;
+  border-radius: 50%;
+  pointer-events: auto;
+  /* A lit rim, and a soft shadow all round (it must look the same however it turns). */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 0 calc(var(--wide) * .06) rgba(0, 0, 0, .6);
+  background:
+    /* Spindle hole and label. */
+    radial-gradient(circle closest-side, #0b0b0b 0 2.5%, var(--c, #c9c2b0) 3.5% 31%, rgba(0, 0, 0, 0) 32%),
+    /* Two wedges of light across the grooves. */
+    conic-gradient(
+      rgba(255, 255, 255, 0) 12%,
+      rgba(255, 255, 255, .42) 22%,
+      rgba(255, 255, 255, 0) 33% 62%,
+      rgba(255, 255, 255, .3) 72%,
+      rgba(255, 255, 255, 0) 83%
+    ),
+    /* Vinyl, with the gaps between tracks as a few lighter rings. */
+    radial-gradient(
+      circle closest-side,
+      #18181a 36%,
+      #2a2a2d 37.5%,
+      #18181a 39% 57%,
+      #2a2a2d 58.5%,
+      #18181a 60% 76%,
+      #2a2a2d 77.5%,
+      #18181a 79% 93%,
+      #2e2e31 96%
+    );
+  rotate: var(--turn, 0deg);
+  will-change: translate, rotate;
+  transition: translate .26s ease-in !important;
+}
+
+.inspect.is-in .pin-record .pin-face::before {
+  translate: calc(var(--wide) * .44) 0;
+  /* It starts to slide as the sleeve comes to rest, slowly at first, and takes its time. */
+  transition: translate .9s cubic-bezier(.35, 0, .15, 1) .3s !important;
+}
+
+/* The whole cover brightens a little turning to face the light, and dims turning away. */
+.inspect .pin-face img { filter: brightness(calc(1 + var(--lit, 0))); }
+
+.inspect-caption {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  padding: 8px 24px 32px;
+  text-align: center;
+}
+
+.inspect-caption h3 {
+  margin: 0;
+  font: var(--type-section);
+}
+
+.inspect-caption p {
+  margin: 8px 0 0;
+  color: rgba(243, 239, 230, .82);
+  text-wrap: pretty;
+}
+
+.inspect-caption .pin-meta {
+  margin-top: 2px;
+  font: var(--type-meta);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #d4a365;
+}
+
+.inspect-caption .pin-link {
+  margin-top: 10px;
+  font: var(--type-meta);
+}
+
+.inspect-caption a { color: #f3efe6; }
+.inspect-caption a:hover { color: #d4a365; }

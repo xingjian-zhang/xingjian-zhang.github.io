@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/home-motion.css">
     <link rel="stylesheet" href="assets/css/home-pixel.css">
+    <link rel="stylesheet" href="assets/css/home-records.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <meta name="description" content="Xingjian (Jimmy) Zhang is a final-year Ph.D. candidate at the University of Michigan and will join Meta Superintelligence Labs as a full-time Research Scientist. His research focuses on training and evaluating LLM agents on hard-to-verify tasks.">
@@ -143,10 +144,216 @@
             </ul>
         </section>
 
+        <!--
+            Records, standing one behind another as in a shop's crate: the front one
+            shows its whole cover and each one behind it a strip of its top. --n is how
+            many there are and --d how far back each stands (0 is the front). --c is a colour taken from the
+            cover, for the disc's label. data-full is the cover at full size, loaded when
+            the record is picked up, and .pin-note holds what the inspector shows
+            (home-records.css, homeRecords.js).
+        -->
+        <p class="records-note">I keep my vinyl collection in sync here.</p>
+        <ul class="records" aria-label="Records" style="--n:19">
+            <li class="record pin-record" style="--c:#9f4222;--d:0">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/better_world.jpg">
+                    <img src="assets/images/records/better-world.jpg" alt="Album cover of 这个世界会好吗 by 李志" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>这个世界会好吗</h3>
+                    <p class="pin-meta">李志</p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#9d7300;--d:1">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/nanjing.jpg">
+                    <img src="assets/images/records/nanjing.jpg" alt="Album cover of 我爱南京 by 李志" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>我爱南京</h3>
+                    <p class="pin-meta">李志</p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#155d34;--d:2">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/green.jpg">
+                    <img src="assets/images/records/green.jpg" alt="Album cover of Green by Hiroshi Yoshimura" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Green</h3>
+                    <p class="pin-meta">Hiroshi Yoshimura</p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#cfa213;--d:3">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/in_colours.jpg">
+                    <img src="assets/images/records/in-colours.jpg" alt="Album cover of In Colour by Jamie xx" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>In Colour</h3>
+                    <p class="pin-meta">Jamie xx</p>
+                    <p class="pin-link"><a href="https://jamiexx.bandcamp.com/album/in-colour" target="_blank" rel="noopener">Bandcamp <span aria-hidden="true">↗</span></a></p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#646464;--d:4">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/in_waves.jpg">
+                    <img src="assets/images/records/in-waves.jpg" alt="Album cover of In Waves by Jamie xx" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>In Waves</h3>
+                    <p class="pin-meta">Jamie xx</p>
+                    <p class="pin-link"><a href="https://jamiexx.bandcamp.com/album/in-waves" target="_blank" rel="noopener">Bandcamp <span aria-hidden="true">↗</span></a></p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#2c343d;--d:5">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/ram.jpg">
+                    <img src="assets/images/records/ram.jpg" alt="Album cover of Random Access Memories by Daft Punk" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Random Access Memories</h3>
+                    <p class="pin-meta">Daft Punk</p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#bbaf99;--d:6">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/talkie_walkie.jpg">
+                    <img src="assets/images/records/talkie-walkie.jpg" alt="Album cover of Talkie Walkie by Air" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Talkie Walkie</h3>
+                    <p class="pin-meta">Air</p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#6ca298;--d:7">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/eye_in_the_sky.jpg">
+                    <img src="assets/images/records/eye-in-the-sky.jpg" alt="Album cover of Eye in the Sky by Alan Parsons Project" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Eye in the Sky</h3>
+                    <p class="pin-meta">Alan Parsons Project</p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#236e99;--d:8">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/classic_objects.jpg">
+                    <img src="assets/images/records/classic-objects.jpg" alt="Album cover of Classic Objects by Jenny Hval" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Classic Objects</h3>
+                    <p class="pin-meta">Jenny Hval</p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#b0b0b0;--d:9">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/menn.jpg">
+                    <img src="assets/images/records/menn.jpg" alt="Album cover of Menneskekollektivet by Lost Girls" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Menneskekollektivet</h3>
+                    <p class="pin-meta">Lost Girls</p>
+                    <p class="pin-link"><a href="https://lostgirls1000.bandcamp.com/album/menneskekollektivet" target="_blank" rel="noopener">Bandcamp <span aria-hidden="true">↗</span></a></p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#6086a4;--d:10">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/erotic_probiotic_2.jpg">
+                    <img src="assets/images/records/erotic-probiotic-2.jpg" alt="Album cover of Erotic Probiotic 2 by Nourished by Time" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Erotic Probiotic 2</h3>
+                    <p class="pin-meta">Nourished by Time</p>
+                    <p class="pin-link"><a href="https://nourishedbytime.bandcamp.com/album/erotic-probiotic-2" target="_blank" rel="noopener">Bandcamp <span aria-hidden="true">↗</span></a></p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#7f453f;--d:11">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/parcels_live_1.jpg">
+                    <img src="assets/images/records/parcels-live-1.jpg" alt="Album cover of Live Vol. 1 by Parcels" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Live Vol. 1</h3>
+                    <p class="pin-meta">Parcels</p>
+                    <p class="pin-link"><a href="https://parcelsmusic.bandcamp.com/album/live-vol-1" target="_blank" rel="noopener">Bandcamp <span aria-hidden="true">↗</span></a></p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#6d3ad1;--d:12">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/parcels_live_2.jpg">
+                    <img src="assets/images/records/parcels-live-2.jpg" alt="Album cover of Live Vol. 2 by Parcels" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Live Vol. 2</h3>
+                    <p class="pin-meta">Parcels</p>
+                    <p class="pin-link"><a href="https://parcelsmusic.bandcamp.com/album/live-vol-2" target="_blank" rel="noopener">Bandcamp <span aria-hidden="true">↗</span></a></p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#dbd6d8;--d:13">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/aal_2012_2017.jpg">
+                    <img src="assets/images/records/aal-2012-2017.jpg" alt="Album cover of 2012 – 2017 by Against All Logic" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>2012 – 2017</h3>
+                    <p class="pin-meta">Against All Logic</p>
+                    <p class="pin-link"><a href="https://against-all-logic.bandcamp.com/album/2012-2017" target="_blank" rel="noopener">Bandcamp <span aria-hidden="true">↗</span></a></p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#73a09e;--d:14">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/secret_communication.jpg">
+                    <img src="assets/images/records/secret-communication.jpg" alt="Album cover of Secret Communication by Soshi Takeda" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Secret Communication</h3>
+                    <p class="pin-meta">Soshi Takeda</p>
+                    <p class="pin-link"><a href="https://takedasoshi.bandcamp.com/album/secret-communication" target="_blank" rel="noopener">Bandcamp <span aria-hidden="true">↗</span></a></p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#366a8e;--d:15">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/pacific_breeze_1.jpg">
+                    <img src="assets/images/records/pacific-breeze-1.jpg" alt="Album cover of Pacific Breeze by Various Artists" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Pacific Breeze</h3>
+                    <p class="pin-meta">Various Artists</p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#9477a6;--d:16">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/pacific_breeze_2.jpg">
+                    <img src="assets/images/records/pacific-breeze-2.jpg" alt="Album cover of Pacific Breeze 2 by Various Artists" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Pacific Breeze 2</h3>
+                    <p class="pin-meta">Various Artists</p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#5e74ac;--d:17">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/pacific_breeze_3.jpg">
+                    <img src="assets/images/records/pacific-breeze-3.jpg" alt="Album cover of Pacific Breeze 3 by Various Artists" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Pacific Breeze 3</h3>
+                    <p class="pin-meta">Various Artists</p>
+                </div>
+            </li>
+            <li class="record pin-record" style="--c:#1f58c4;--d:18">
+                <button class="record-button" type="button" aria-haspopup="dialog" data-full="assets/images/misc/mobile_suit_gym_rat.jpg">
+                    <img src="assets/images/records/mobile-suit-gym-rat.jpg" alt="Album cover of Mobile Suit Gym Rat by death’s dynamic shroud" width="480" height="480" loading="lazy" decoding="async">
+                </button>
+                <div class="pin-note" hidden>
+                    <h3>Mobile Suit Gym Rat</h3>
+                    <p class="pin-meta">death’s dynamic shroud</p>
+                    <p class="pin-link"><a href="https://deathsdynamicshroud.bandcamp.com/album/mobile-suit-gym-rat" target="_blank" rel="noopener">Bandcamp <span aria-hidden="true">↗</span></a></p>
+                </div>
+            </li>
+        </ul>
+
     </main>
+
+    <dialog class="inspect" aria-label="Record">
+        <div class="inspect-bar">
+            <span class="inspect-hint"><span class="inspect-hint-mouse">move the mouse to tilt · esc to put back</span><span class="inspect-hint-touch">drag to tilt · tap outside to put back</span></span>
+            <button class="inspect-close" type="button" aria-label="Put back">×</button>
+        </div>
+        <div class="inspect-stage">
+            <div class="inspect-fly">
+                <div class="inspect-tilt"></div>
+            </div>
+        </div>
+        <div class="inspect-caption"></div>
+    </dialog>
 
     <script src="assets/js/homeInteractions.js"></script>
     <script src="/assets/js/homeCats.js" defer></script>
     <script src="/assets/js/homePixel.js" defer></script>
+    <script src="/assets/js/homeRecords.js" defer></script>
 </body>
 </html>
