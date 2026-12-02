@@ -23,6 +23,10 @@ or plain `jekyll serve`, which bypass the prebuild.
   `home-pixel.css` (pixel card, portrait frame and toggle sprites, scoped under the
   `.pixel` class on the homepage `<html>`). Keep declaration values, cascade
   order and specificity unchanged during cleanup.
+- Homepage foot: `home-records.css`/`homeRecords.js` (record crate and the shared
+  `.inspect` look), then `home-stickers.css`/`homeStickers.js` (sticker corner, its
+  own `.inspect-stickers` dialog). Sticker images come from the `make-sticker` skill;
+  sizes in `index.html` follow `stickers/stickers.json` (unpublished, with sources).
 - Fonts: exact local Source Sans 3 and Bootstrap Icons files; preserve metrics.
 - Runtime JS: `theme.js`, `homeInteractions.js`, homepage `homeCats.js` (kittens)
   and `homePixel.js` (toggle sprites, kittens' scroll glance), and legacy-page

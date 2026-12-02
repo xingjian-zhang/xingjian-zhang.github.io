@@ -1,0 +1,311 @@
+// Stickers (homepage): a pile of stickers in the corner of the page. Press one and it
+// is peeled off, a corner first, and held in the middle of the window. There it turns
+// to follow the mouse (a drag on touch screens, or the arrow keys) under a light that
+// stays put, and the light slides across its laminate. A click on it, or the button
+// under it, turns it over. Esc or a click outside sticks it back down.
+//
+// It has its own dialog (.inspect-stickers) beside the records' one, and shares that
+// one's look (home-records.css) but none of its script.
+//
+// Tilt is in degrees: x tips the top away, y turns the right side away; turned over,
+// y rests at 180.
+
+(() => {
+  'use strict';
+  const board = document.querySelector('.stickers');
+  const dialog = document.querySelector('.inspect-stickers');
+  if (!board || !dialog || !dialog.showModal) return;
+
+  const stage = dialog.querySelector('.inspect-stage');
+  const fly = dialog.querySelector('.inspect-fly');
+  const tilt = dialog.querySelector('.inspect-tilt');
+  const caption = dialog.querySelector('.inspect-caption');
+
+  const LIMIT = 22; // Furthest tilt from rest in degrees; it eases into this rather than stopping dead.
+  const REACH = 15; // Tilt when the mouse is half the window's shorter side from the sticker.
+  const KEYS = { ArrowUp: ['x', 15], ArrowDown: ['x', -15], ArrowLeft: ['y', -15], ArrowRight: ['y', 15] };
+  const soft = (degrees) => LIMIT * Math.tanh(degrees / LIMIT);
+  // How squarely a face tilted by x and y degrees meets the light, which is above it and
+  // to its left: 1 when it faces the light, .8 lying flat.
+  const RAD = Math.PI / 180;
+  const facing = (x, y) => Math.cos(y * RAD) * (.5 * Math.sin(x * RAD) + .8 * Math.cos(x * RAD)) - .35 * Math.sin(y * RAD);
+
+  let active = null; // { pin, source, cast } while a sticker is picked up
+  let closing = false;
+  let arriving = false; // Still on its way up off the page
+  let flipped = false; // Showing its back
+  let pointer = null; // Where the mouse is, while it is over the window
+  let from = null; // Where the mouse was when the sticker was picked up
+  let moved = 0; // How far the mouse has travelled since
+  let drag = null; // A touch dragging the sticker
+  let dragged = false; // Did the last touch move far enough to be a drag, not a tap?
+  let outside = false; // Did the current press start off the sticker and its caption?
+  const centre = { x: 0, y: 0 }; // Middle of the sticker on screen
+  const hold = { x: 0, y: 0 }; // Tilt asked for by the arrow keys
+  let rx = 0, ry = 0, vx = 0, vy = 0;
+  let frame = 0, last = 0, idleFrom = 0;
+
+  function measure() {
+    const turned = tilt.style.transform;
+    tilt.style.transform = 'none';
+    const box = tilt.getBoundingClientRect();
+    tilt.style.transform = turned;
+    centre.x = box.left + box.width / 2;
+    centre.y = box.top + box.height / 2;
+  }
+
+  // Where the copy starts from and goes back to: laid over the sticker on the page, at
+  // its size and its angle. It comes away a corner first (the turn about the diagonal
+  // early on), is lifted a little, and only then carried to the middle and squared up.
+  // Going back is the same in reverse, so that corner is the last to be pressed down.
+  function steps() {
+    const small = active.source.getBoundingClientRect();
+    const box = fly.getBoundingClientRect();
+    // A turned sticker's box is bigger than it is, but shares its middle.
+    const dx = small.left + small.width / 2 - (box.left + box.width / 2);
+    const dy = small.top + small.height / 2 - (box.top + box.height / 2);
+    const scale = active.source.offsetWidth / tilt.offsetWidth;
+    const angle = parseFloat(active.pin.style.getPropertyValue('--r')) || 0;
+    const at = (x, y, size, turn, peel) =>
+      `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${size.toFixed(4)}) rotate(${turn.toFixed(2)}deg) rotate3d(1, -1, 0, ${peel}deg)`;
+    return [
+      { transform: at(dx, dy, scale, angle, 0), offset: 0, easing: 'cubic-bezier(.3, 0, .6, 1)' },
+      { transform: at(dx - 2, dy - 8, scale * 1.08, angle * .9, 26), offset: .24, easing: 'cubic-bezier(.3, 0, .2, 1)' },
+      { transform: at(0, 0, 1, 0, 0), offset: 1 },
+    ];
+  }
+
+  function travel(back) {
+    const flight = fly.animate(steps(), { duration: back ? 420 : 560, direction: back ? 'reverse' : 'normal', fill: 'both' });
+    if (!back) {
+      const landed = () => {
+        arriving = false;
+        if (!closing) flight.cancel();
+      };
+      flight.finished.then(landed, landed);
+    }
+    return flight;
+  }
+
+  function paint() {
+    const style = tilt.style;
+    style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    // The side that shows, and how far it is turned from facing the window.
+    const back = Math.cos(ry * RAD) < 0;
+    const turn = back ? ry - 180 : ry;
+    const light = facing(rx, turn) - facing(0, 0);
+    style.setProperty('--lit', (light * (light > 0 ? .25 : .5)).toFixed(4));
+    style.setProperty('--shade', Math.min(1, Math.max(0, light * -4)).toFixed(3));
+    // The band of light on the laminate runs across as the sticker turns.
+    style.setProperty('--gx', `${(50 + turn * 2.4 - rx * 1.5).toFixed(2)}%`);
+    if (active) {
+      const cast = active.cast.style;
+      cast.transform = `translate(${(-turn * 1.6).toFixed(1)}px, ${(20 + rx * 1.6).toFixed(1)}px) scale(${Math.cos(ry * RAD).toFixed(4)}, ${Math.cos(rx * RAD).toFixed(4)})`;
+    }
+  }
+
+  // A damped spring pulls the tilt toward the mouse, a touch drag, the arrow keys, or a
+  // slow idle sway, each added to the side it rests on. The side nearest the mouse tips
+  // away, as if pressed.
+  function tick(now) {
+    const step = Math.min(2, (now - last) / 16.67);
+    last = now;
+    const home = flipped ? 180 : 0;
+    let tx = 0, ty = home, pull = .09, keep = .8;
+    if (closing || arriving) { ty = 0; pull = .3; keep = .6; } // Flat, face up, while it is in flight.
+    else if (drag) { tx = drag.tx; ty = home + drag.ty; pull = .3; keep = .55; }
+    else if (hold.x || hold.y) { tx += hold.x; ty += hold.y; }
+    else if (pointer) {
+      const span = Math.min(window.innerWidth, window.innerHeight) / 2;
+      // The mouse is down in the corner when a sticker is picked up, which would tip
+      // it hard the moment it lands. So the place it was pressed counts as the middle
+      // at first, and the true middle takes over as the mouse moves.
+      const lean = from ? Math.max(0, 1 - moved / 360) : 0;
+      const px = pointer.x + (from ? (centre.x - from.x) * lean : 0);
+      const py = pointer.y + (from ? (centre.y - from.y) * lean : 0);
+      tx += soft(((centre.y - py) / span) * REACH);
+      ty += soft(((px - centre.x) / span) * REACH);
+      pull = .12;
+      keep = .76;
+    } else {
+      const t = (now - idleFrom) / 1000;
+      tx += Math.sin(t * .9) * 3;
+      ty += Math.sin(t * .6) * 7;
+    }
+    vx = (vx + (tx - rx) * pull * step) * Math.pow(keep, step);
+    vy = (vy + (ty - ry) * pull * step) * Math.pow(keep, step);
+    rx += vx * step;
+    ry += vy * step;
+    paint();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function reset() {
+    cancelAnimationFrame(frame);
+    dialog.classList.remove('is-in');
+    if (active) {
+      active.pin.classList.remove('is-lifted');
+      active.cast.remove();
+    }
+    tilt.replaceChildren();
+    caption.replaceChildren();
+    active = drag = null;
+    closing = arriving = flipped = false;
+  }
+
+  function turnOver() {
+    if (!active || closing || arriving) return;
+    flipped = !flipped;
+    idleFrom = performance.now();
+  }
+
+  function open(button, click) {
+    if (active && dialog.open) return;
+    reset();
+    const pin = button.closest('.sticker');
+    const small = button.querySelector('img');
+    const part = (tag, name) => Object.assign(document.createElement(tag), { className: name });
+    // The copy must be drawn in its very first frame, while the original is already hidden.
+    const copy = (name) => {
+      const image = small.cloneNode();
+      image.className = name;
+      image.loading = 'eager';
+      image.decoding = 'sync';
+      return image;
+    };
+    const cast = copy('sticker-cast');
+    cast.alt = '';
+    tilt.className = 'inspect-tilt pin-sticker';
+    for (const name of ['--img', '--w']) tilt.style.setProperty(name, pin.style.getPropertyValue(name));
+    tilt.style.setProperty('--ar', (small.width / small.height).toFixed(4));
+    tilt.replaceChildren(copy('sticker-front'), part('span', 'sticker-gloss'), part('span', 'sticker-back'));
+    fly.prepend(cast);
+
+    const name = Object.assign(document.createElement('h3'), { textContent: button.dataset.name || small.alt });
+    const line = part('p', 'pin-link');
+    const turn = Object.assign(part('button', 'sticker-turn'), { type: 'button', textContent: 'Turn over' });
+    turn.addEventListener('click', turnOver);
+    line.append(turn);
+    caption.replaceChildren(name, line);
+
+    active = { pin, source: small, cast };
+    rx = ry = 0;
+    vx = vy = hold.x = hold.y = 0;
+    // Start from where the mouse already is, so the sticker does not wait for it to move.
+    pointer = click.pointerType === 'mouse' ? { x: click.clientX, y: click.clientY } : null;
+    from = pointer && { ...pointer };
+    moved = 0;
+    fly.getAnimations().forEach((animation) => animation.cancel());
+    dialog.showModal();
+    measure();
+    paint();
+    arriving = true;
+    travel(false);
+    pin.classList.add('is-lifted');
+    requestAnimationFrame(() => dialog.classList.add('is-in'));
+
+    last = idleFrom = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function close() {
+    if (!active || closing) return;
+    closing = true;
+    drag = null;
+    dialog.classList.remove('is-in');
+    const button = active.pin.querySelector('.sticker-button');
+    const done = () => {
+      reset();
+      dialog.close();
+      // Pressed back down: it gives a little under the thumb.
+      button.animate(
+        [{ scale: '1.05' }, { scale: '.985', offset: .55 }, { scale: '1' }],
+        { duration: 240, easing: 'cubic-bezier(.3, 0, .2, 1)' },
+      );
+    };
+    // It is given a moment to turn flat and face up before it sets off, longer from its back.
+    const wait = Math.abs(ry) > 60 ? 380 : 130;
+    setTimeout(() => {
+      if (active && closing) travel(true).finished.then(done, done);
+    }, wait);
+  }
+
+  board.addEventListener('click', (event) => {
+    const button = event.target.closest('.sticker-button');
+    if (button) open(button, event);
+  });
+
+  // The page behind stays where it is while a sticker is held up.
+  for (const type of ['wheel', 'touchmove']) dialog.addEventListener(type, (event) => event.preventDefault(), { passive: false });
+  // Stickers are there to be picked up, not dragged off the page as images.
+  dialog.addEventListener('dragstart', (event) => event.preventDefault());
+
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    close();
+  });
+  // The browser can close the dialog itself (a second Esc, for one); tidy up then too.
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) reset();
+  });
+  dialog.querySelector('.inspect-close').addEventListener('click', close);
+  dialog.addEventListener('pointerdown', (event) => {
+    outside = !event.target.closest('.pin-sticker, .inspect-caption');
+  });
+  dialog.addEventListener('click', (event) => {
+    if (outside) close();
+    else if (event.target.closest('.pin-sticker') && !dragged) turnOver();
+    outside = dragged = false;
+  });
+
+  // Mouse and pen: the sticker follows the pointer wherever it is, no button needed.
+  dialog.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    if (pointer) moved += Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y);
+    pointer = { x: event.clientX, y: event.clientY };
+  });
+  dialog.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'touch') return;
+    pointer = null;
+    idleFrom = performance.now();
+  });
+  window.addEventListener('resize', () => {
+    if (active) measure();
+  });
+
+  // Touch has no hover, so a finger drags the sticker round instead. The drag is kept
+  // as a tilt away from whichever side is showing.
+  stage.addEventListener('pointerdown', (event) => {
+    if (!active || closing || event.pointerType !== 'touch' || !event.target.closest('.pin-sticker')) return;
+    stage.setPointerCapture(event.pointerId);
+    const home = flipped ? 180 : 0;
+    dragged = false;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, rx, ry: ry - home, tx: rx, ty: ry - home };
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 8) dragged = true;
+    drag.tx = soft(drag.rx - (event.clientY - drag.y) * .4);
+    drag.ty = soft(drag.ry + (event.clientX - drag.x) * .4);
+  });
+  const release = (event) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    drag = null;
+    idleFrom = performance.now();
+  };
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', release);
+
+  dialog.addEventListener('keydown', (event) => {
+    const key = KEYS[event.key];
+    if (!key) return;
+    event.preventDefault();
+    hold[key[0]] = key[1];
+  });
+  dialog.addEventListener('keyup', (event) => {
+    const key = KEYS[event.key];
+    if (!key) return;
+    hold[key[0]] = 0;
+    idleFrom = performance.now();
+  });
+})();

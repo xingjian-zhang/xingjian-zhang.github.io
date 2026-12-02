@@ -1,0 +1,264 @@
+/*
+ * Stickers (homepage only). Loaded after home-records.css, whose inspector rules
+ * (.inspect and its bar, stage and caption) the stickers' own dialog shares.
+ *
+ * A few stickers stuck down in the bottom right corner of the page, overlapping and
+ * at odd angles, some of them running off the page's edge. Pressing one peels it off
+ * and holds it up in the inspector, where light slides across its laminate as it
+ * turns, and it can be turned over (homeStickers.js).
+ *
+ * Everything is laid out in millimetres of real sticker: --mm is how many pixels one
+ * millimetre gets, --w a sticker's width, --x and --y where its top left corner sits
+ * and --r how far it is turned. The places are fixed by hand, never random, so the
+ * page is the same every time. --img is the sticker's picture, used to cut the
+ * overlays to its outline.
+ *
+ * On a wide window the corner is laid over the page and adds nothing to its length.
+ * On a narrow one there is no room beside the crate, so the same pile sits in the
+ * page's flow above the crate's note, with nothing cut off.
+ *
+ * Transitions are marked !important because styles.css cuts every transition short
+ * under prefers-reduced-motion, and here they are kept by choice.
+ */
+
+.stickers {
+  --mm: 1px;
+  --ox: 0;
+  --oy: 0;
+  position: relative;
+  width: calc(280 * var(--mm));
+  height: calc(172 * var(--mm));
+  margin: 48px auto 0;
+  padding: 0;
+  list-style: none;
+  /* Only the stickers themselves take the mouse; text under the gaps stays reachable. */
+  pointer-events: none;
+}
+
+@media (min-width: 1000px) {
+  .stickers {
+    --mm: 1.1px;
+    /* The pile is pushed past the corner, so its far stickers are cut by the page. */
+    --ox: 0;
+    --oy: 0;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: calc(272 * var(--mm));
+    height: calc(164 * var(--mm));
+    margin: 0;
+    overflow: clip;
+  }
+}
+
+.sticker {
+  position: absolute;
+  z-index: var(--z, 1);
+  left: calc((var(--x) + var(--ox)) * var(--mm));
+  top: calc((var(--y) + var(--oy)) * var(--mm));
+  width: calc(var(--w) * var(--mm));
+  rotate: var(--r, 0deg);
+  transition: translate .18s cubic-bezier(.3, 0, .2, 1) !important;
+}
+
+.sticker:hover { translate: 0 -2px; }
+
+.sticker-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.sticker-button:focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 3px;
+}
+
+/*
+ * Stuck down, a sticker has next to no shadow: a hairline that lets its white paper
+ * show on a white page, and a little shade under its lower edge. The art itself is
+ * left exactly as printed.
+ */
+.sticker-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 .5px rgba(22, 20, 15, .45)) drop-shadow(0 1px 1.2px rgba(22, 20, 15, .22));
+  transition: filter .18s ease !important;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.sticker:hover .sticker-button img {
+  filter: drop-shadow(0 0 .5px rgba(22, 20, 15, .45)) drop-shadow(0 3px 3px rgba(22, 20, 15, .26));
+}
+
+:root[data-theme="dark"] .sticker-button img {
+  filter: drop-shadow(0 0 .5px rgba(0, 0, 0, .8)) drop-shadow(0 1px 1.5px rgba(0, 0, 0, .6));
+}
+
+:root[data-theme="dark"] .sticker:hover .sticker-button img {
+  filter: drop-shadow(0 0 .5px rgba(0, 0, 0, .8)) drop-shadow(0 3px 3px rgba(0, 0, 0, .65));
+}
+
+/*
+ * While a sticker is held up, the place it came from keeps a faint patch in its
+ * shape, as a lid does where a sticker has kept the dust off.
+ */
+.sticker-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 20, 15, .07);
+  -webkit-mask: var(--img) center / 100% 100% no-repeat;
+  mask: var(--img) center / 100% 100% no-repeat;
+  opacity: 0;
+}
+
+:root[data-theme="dark"] .sticker-button::before { background: rgba(255, 244, 224, .07); }
+
+.sticker.is-lifted .sticker-button::before { opacity: 1; }
+.sticker.is-lifted .sticker-button img { opacity: 0; }
+
+/*
+ * ---- Up close ----
+ *
+ * The stickers' dialog flies its copy as a flat picture and gives it its own lens, so
+ * that the cast shadow can lie under the copy as plain 2D whichever side is showing.
+ * Filters and masks flatten whatever they are set on, so they are kept to the leaves
+ * (picture, gloss, back) and never set on the part that turns.
+ */
+
+.inspect-stickers .inspect-fly {
+  position: relative;
+  transform-style: flat;
+  perspective: 1500px;
+}
+
+.inspect-tilt.pin-sticker {
+  --wide: min(78vw, calc(var(--w) * 5px), calc(46dvh * var(--ar, 1)));
+  width: var(--wide);
+  cursor: pointer;
+}
+
+.sticker-front,
+.sticker-gloss,
+.sticker-back {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/*
+ * The paper has a thickness: a bright hairline on the side the light comes from and
+ * a dark one opposite. The whole face brightens a little turning to the light.
+ */
+.sticker-front {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter:
+    brightness(calc(1 + var(--lit, 0)))
+    drop-shadow(-.6px -.6px 0 rgba(255, 255, 255, .55))
+    drop-shadow(.7px .7px 0 rgba(0, 0, 0, .45));
+}
+
+/*
+ * The laminate: a band of light, cut to the sticker's outline, that slides across as
+ * the sticker turns (--gx, in per cent), over a faint even sheen.
+ */
+.sticker-gloss,
+.sticker-back,
+.sticker-back::before {
+  position: absolute;
+  inset: 0;
+}
+
+.sticker-gloss,
+.sticker-back::before {
+  -webkit-mask: var(--img) center / 100% 100% no-repeat;
+  mask: var(--img) center / 100% 100% no-repeat;
+}
+
+.sticker-gloss {
+  transform: translateZ(.2px);
+  background:
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0) 38%,
+      rgba(255, 255, 255, .1) 44%,
+      rgba(255, 255, 255, .42) 50%,
+      rgba(255, 255, 255, .1) 56%,
+      rgba(255, 255, 255, 0) 62%
+    ) var(--gx, 50%) 0 / 320% 100% no-repeat,
+    linear-gradient(125deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, calc(var(--shade, 0) * .16)));
+}
+
+/*
+ * The back: the backing paper, with the slit it is peeled open along. It is blank
+ * for now; this is where a line about the sticker will go.
+ */
+.sticker-back { transform: rotateY(180deg) translateZ(.2px); }
+
+/*
+ * The back is the front seen from behind, so its outline is the front's mirrored. The
+ * element itself is already turned round once to face the other way, which alone
+ * would bring the outline back the way it was; the paper is mirrored inside it.
+ */
+.sticker-back::before {
+  content: "";
+  transform: scaleX(-1);
+  background:
+    linear-gradient(
+      100deg,
+      rgba(0, 0, 0, 0) calc(58% - 1px),
+      rgba(70, 58, 40, .34) calc(58% - .5px) calc(58% + .5px),
+      rgba(255, 255, 255, .5) calc(58% + .5px) calc(58% + 1.6px),
+      rgba(0, 0, 0, 0) calc(58% + 1.6px)
+    ),
+    linear-gradient(125deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, calc(.04 + var(--shade, 0) * .18))),
+    #e9e2d3;
+  filter: brightness(calc(1 + var(--lit, 0)));
+}
+
+/* Its shadow lies on the wall behind, in its shape, and slides opposite the tilt. */
+.sticker-cast {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: brightness(0) blur(16px);
+  opacity: 0;
+  transition: opacity .3s ease !important;
+}
+
+.inspect.is-in .sticker-cast { opacity: .7; }
+
+/* The one control in the caption: turning the sticker over without a mouse. */
+.sticker-turn {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(243, 239, 230, .82);
+  font: inherit;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sticker-turn:hover,
+.sticker-turn:focus-visible {
+  background: rgba(243, 239, 230, .14);
+  color: #f3efe6;
+}

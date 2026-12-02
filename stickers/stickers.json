@@ -1,0 +1,167 @@
+[
+  {
+    "slug": "ikon-pass",
+    "file": "assets/images/stickers/ikon-pass.png",
+    "width": 642,
+    "height": 308,
+    "widthMm": 80.2,
+    "borderMm": 2.5,
+    "alt": "Ikon Pass sticker",
+    "source": "stickers/src/ikon-pass.orig.png"
+  },
+  {
+    "slug": "michigan-script-m",
+    "file": "assets/images/stickers/michigan-script-m.png",
+    "width": 442,
+    "height": 314,
+    "widthMm": 55.2,
+    "borderMm": 2.5,
+    "alt": "Blue script M sticker",
+    "source": "stickers/src/michigan-script-m.art.png"
+  },
+  {
+    "slug": "michigan-wolverine",
+    "file": "assets/images/stickers/michigan-wolverine.png",
+    "width": 473,
+    "height": 491,
+    "widthMm": 59.1,
+    "borderMm": 2.5,
+    "alt": "Vintage Michigan wolverine sticker",
+    "source": "stickers/src/michigan-wolverine.art.png",
+    "ink": true
+  },
+  {
+    "slug": "google-interns",
+    "file": "assets/images/stickers/google-interns.png",
+    "width": 721,
+    "height": 115,
+    "widthMm": 90.1,
+    "borderMm": 1.5,
+    "alt": "#GoogleInterns sticker",
+    "source": "stickers/src/google-interns.art.png"
+  },
+  {
+    "slug": "meta",
+    "file": "assets/images/stickers/meta.png",
+    "width": 562,
+    "height": 147,
+    "widthMm": 70.2,
+    "borderMm": 2.5,
+    "alt": "Meta sticker",
+    "source": "stickers/src/vendor/meta/Meta_Platforms_Inc._logo.svg"
+  },
+  {
+    "slug": "fc-jtu",
+    "file": "assets/images/stickers/fc-jtu.png",
+    "width": 362,
+    "height": 536,
+    "widthMm": 45.2,
+    "borderMm": 2.5,
+    "alt": "FC JTU Silicon Valley crest sticker",
+    "source": "stickers/src/fc-jtu.art.png"
+  },
+  {
+    "slug": "hala-madrid",
+    "file": "assets/images/stickers/hala-madrid.png",
+    "width": 561,
+    "height": 347,
+    "widthMm": 70.1,
+    "borderMm": 2.5,
+    "alt": "Hala Madrid! sticker",
+    "source": "stickers/src/hala-madrid.art.png"
+  },
+  {
+    "slug": "italy-21",
+    "file": "assets/images/stickers/italy-21.png",
+    "width": 482,
+    "height": 451,
+    "widthMm": 60.2,
+    "borderMm": 2.5,
+    "alt": "Italy number 21 footballer sticker",
+    "source": "stickers/src/italy-21.art.png"
+  },
+  {
+    "slug": "necktie",
+    "file": "assets/images/stickers/necktie.png",
+    "width": 482,
+    "height": 545,
+    "widthMm": 60.2,
+    "borderMm": 2.5,
+    "alt": "Patterned necktie sticker",
+    "source": "stickers/src/necktie.art.png"
+  },
+  {
+    "slug": "disco-elysium",
+    "file": "assets/images/stickers/disco-elysium.png",
+    "width": 464,
+    "height": 517,
+    "widthMm": 58,
+    "borderMm": 2.5,
+    "alt": "Disco Elysium sticker",
+    "source": "stickers/src/disco-elysium.art.png",
+    "ink": true
+  },
+  {
+    "slug": "keep-on-keeping-on",
+    "file": "assets/images/stickers/keep-on-keeping-on.png",
+    "width": 446,
+    "height": 413,
+    "widthMm": 55.8,
+    "borderMm": 2.5,
+    "alt": "Keep On Keeping On sticker",
+    "source": "stickers/src/keep-on-keeping-on.art.png",
+    "ink": true
+  },
+  {
+    "slug": "bouldy",
+    "file": "assets/images/stickers/bouldy.png",
+    "width": 421,
+    "height": 453,
+    "widthMm": 52.6,
+    "borderMm": 2.5,
+    "alt": "Bouldy Believes in You sticker",
+    "source": "stickers/src/bouldy.art.png",
+    "ink": true
+  },
+  {
+    "slug": "va-11-hall-a",
+    "file": "assets/images/stickers/va-11-hall-a.png",
+    "width": 441,
+    "height": 536,
+    "widthMm": 55.1,
+    "borderMm": 0.5,
+    "alt": "VA-11 HALL-A sticker",
+    "source": "stickers/src/va-11-hall-a.art.png",
+    "ink": true
+  },
+  {
+    "slug": "teddy-bear",
+    "file": "assets/images/stickers/teddy-bear.png",
+    "width": 255,
+    "height": 261,
+    "widthMm": 31.9,
+    "borderMm": 2.5,
+    "alt": "Teddy bear sticker",
+    "source": "stickers/src/teddy-bear.art.png"
+  },
+  {
+    "slug": "ammonite",
+    "file": "assets/images/stickers/ammonite.png",
+    "width": 256,
+    "height": 247,
+    "widthMm": 32,
+    "borderMm": 2.5,
+    "alt": "Ammonite shell sticker",
+    "source": "stickers/src/ammonite.art.png"
+  },
+  {
+    "slug": "kojima-productions",
+    "file": "assets/images/stickers/kojima-productions.png",
+    "width": 440,
+    "height": 468,
+    "widthMm": 55,
+    "borderMm": 2.5,
+    "alt": "Kojima Productions sticker",
+    "source": "stickers/src/kojima-productions.art.png"
+  }
+]

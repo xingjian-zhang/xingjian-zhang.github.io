@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="assets/css/home-motion.css">
     <link rel="stylesheet" href="assets/css/home-pixel.css">
     <link rel="stylesheet" href="assets/css/home-records.css">
+    <link rel="stylesheet" href="assets/css/home-stickers.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <meta name="description" content="Xingjian (Jimmy) Zhang is a final-year Ph.D. candidate at the University of Michigan and will join Meta Superintelligence Labs as a full-time Research Scientist. His research focuses on training and evaluating LLM agents on hard-to-verify tasks.">
@@ -143,6 +144,96 @@
                 <li>Yizhen Han <span class="mentoring-destination">— Undergraduate at Michigan</span></li>
             </ul>
         </section>
+
+        <!--
+            Stickers, stuck down in a pile: in the page's bottom right corner on a wide
+            window, above the crate's note on a narrow one. Sizes come from
+            stickers/stickers.json: --w is a sticker's width in millimetres, --x and --y
+            where it sits, --r its angle and --z which lies on top (home-stickers.css,
+            homeStickers.js).
+        -->
+        <ul class="stickers" aria-label="Stickers">
+            <li class="sticker" style="--w:55.8;--x:78;--y:54;--r:8deg;--z:1;--img:url(/assets/images/stickers/keep-on-keeping-on.png)">
+                <button class="sticker-button" type="button" data-name="Keep On Keeping On">
+                    <img src="assets/images/stickers/keep-on-keeping-on.png" alt="Keep On Keeping On sticker" width="446" height="413" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:60.2;--x:78;--y:6;--r:-10deg;--z:2;--img:url(/assets/images/stickers/necktie.png)">
+                <button class="sticker-button" type="button" data-name="Necktie">
+                    <img src="assets/images/stickers/necktie.png" alt="Patterned necktie sticker" width="482" height="545" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:55.2;--x:128;--y:0;--r:-13deg;--z:3;--img:url(/assets/images/stickers/michigan-script-m.png)">
+                <button class="sticker-button" type="button" data-name="Michigan script M">
+                    <img src="assets/images/stickers/michigan-script-m.png" alt="Blue script M sticker" width="442" height="314" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:70.1;--x:10;--y:44;--r:-4deg;--z:3;--img:url(/assets/images/stickers/hala-madrid.png)">
+                <button class="sticker-button" type="button" data-name="Hala Madrid!">
+                    <img src="assets/images/stickers/hala-madrid.png" alt="Hala Madrid! sticker" width="561" height="347" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:45.2;--x:190;--y:2;--r:4deg;--z:4;--img:url(/assets/images/stickers/fc-jtu.png)">
+                <button class="sticker-button" type="button" data-name="FC JTU Silicon Valley">
+                    <img src="assets/images/stickers/fc-jtu.png" alt="FC JTU Silicon Valley crest sticker" width="362" height="536" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:59.1;--x:176;--y:76;--r:9deg;--z:4;--img:url(/assets/images/stickers/michigan-wolverine.png)">
+                <button class="sticker-button" type="button" data-name="Michigan wolverine">
+                    <img src="assets/images/stickers/michigan-wolverine.png" alt="Vintage Michigan wolverine sticker" width="473" height="491" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:80.2;--x:2;--y:100;--r:-7deg;--z:4;--img:url(/assets/images/stickers/ikon-pass.png)">
+                <button class="sticker-button" type="button" data-name="Ikon Pass">
+                    <img src="assets/images/stickers/ikon-pass.png" alt="Ikon Pass sticker" width="642" height="308" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:32;--x:46;--y:22;--r:-8deg;--z:5;--img:url(/assets/images/stickers/ammonite.png)">
+                <button class="sticker-button" type="button" data-name="Ammonite">
+                    <img src="assets/images/stickers/ammonite.png" alt="Ammonite shell sticker" width="256" height="247" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:31.9;--x:244;--y:10;--r:10deg;--z:5;--img:url(/assets/images/stickers/teddy-bear.png)">
+                <button class="sticker-button" type="button" data-name="Teddy bear">
+                    <img src="assets/images/stickers/teddy-bear.png" alt="Teddy bear sticker" width="255" height="261" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:60.2;--x:132;--y:40;--r:-6deg;--z:5;--img:url(/assets/images/stickers/italy-21.png)">
+                <button class="sticker-button" type="button" data-name="Italy No. 21">
+                    <img src="assets/images/stickers/italy-21.png" alt="Italy number 21 footballer sticker" width="482" height="451" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:55.1;--x:222;--y:44;--r:5deg;--z:5;--img:url(/assets/images/stickers/va-11-hall-a.png)">
+                <button class="sticker-button" type="button" data-name="VA-11 HALL-A">
+                    <img src="assets/images/stickers/va-11-hall-a.png" alt="VA-11 HALL-A sticker" width="441" height="536" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:55;--x:80;--y:102;--r:6deg;--z:5;--img:url(/assets/images/stickers/kojima-productions.png)">
+                <button class="sticker-button" type="button" data-name="Kojima Productions">
+                    <img src="assets/images/stickers/kojima-productions.png" alt="Kojima Productions sticker" width="440" height="468" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:70.2;--x:0;--y:84;--r:5deg;--z:6;--img:url(/assets/images/stickers/meta.png)">
+                <button class="sticker-button" type="button" data-name="Meta">
+                    <img src="assets/images/stickers/meta.png" alt="Meta sticker" width="562" height="147" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:58;--x:128;--y:100;--r:-5deg;--z:6;--img:url(/assets/images/stickers/disco-elysium.png)">
+                <button class="sticker-button" type="button" data-name="Disco Elysium">
+                    <img src="assets/images/stickers/disco-elysium.png" alt="Disco Elysium sticker" width="464" height="517" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:52.6;--x:222;--y:108;--r:-8deg;--z:7;--img:url(/assets/images/stickers/bouldy.png)">
+                <button class="sticker-button" type="button" data-name="Bouldy">
+                    <img src="assets/images/stickers/bouldy.png" alt="Bouldy Believes in You sticker" width="421" height="453" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="sticker" style="--w:90.1;--x:0;--y:142;--r:3deg;--z:7;--img:url(/assets/images/stickers/google-interns.png)">
+                <button class="sticker-button" type="button" data-name="#GoogleInterns">
+                    <img src="assets/images/stickers/google-interns.png" alt="#GoogleInterns sticker" width="721" height="115" loading="lazy" decoding="async">
+                </button>
+            </li>
+        </ul>
 
         <!--
             Records, standing one behind another as in a shop's crate: the front one
@@ -352,9 +443,22 @@
         <div class="inspect-caption"></div>
     </dialog>
 
+    <dialog class="inspect inspect-stickers" aria-label="Sticker">
+        <div class="inspect-bar">
+            <button class="inspect-close" type="button" aria-label="Stick back">×</button>
+        </div>
+        <div class="inspect-stage">
+            <div class="inspect-fly">
+                <div class="inspect-tilt"></div>
+            </div>
+        </div>
+        <div class="inspect-caption"></div>
+    </dialog>
+
     <script src="assets/js/homeInteractions.js"></script>
     <script src="/assets/js/homeCats.js" defer></script>
     <script src="/assets/js/homePixel.js" defer></script>
     <script src="/assets/js/homeRecords.js" defer></script>
+    <script src="/assets/js/homeStickers.js" defer></script>
 </body>
 </html>

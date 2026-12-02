@@ -150,23 +150,6 @@
 
 .inspect.is-in { background: rgba(18, 16, 12, .9); }
 
-/* A pool of warm light behind the item, so it sits in a lit spot rather than a void. */
-.inspect::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    70vmin 70vmin at 50% 44%,
-    rgba(150, 120, 80, .3),
-    rgba(150, 120, 80, 0) 70%
-  );
-  opacity: 0;
-  transition: opacity .35s ease !important;
-}
-
-.inspect.is-in::before { opacity: 1; }
-
 .inspect-bar {
   position: absolute;
   z-index: 1;
