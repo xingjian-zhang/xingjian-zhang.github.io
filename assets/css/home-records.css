@@ -175,19 +175,12 @@
   right: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 8px 8px 0 20px;
   font: var(--type-meta);
   letter-spacing: .04em;
   text-transform: uppercase;
   color: rgba(243, 239, 230, .6);
-}
-
-.inspect-hint-mouse { display: none; }
-
-@media (hover: hover) and (pointer: fine) {
-  .inspect-hint-mouse { display: inline; }
-  .inspect-hint-touch { display: none; }
 }
 
 .inspect-close {
