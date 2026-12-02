@@ -176,9 +176,14 @@
     const cast = copy('sticker-cast');
     cast.alt = '';
     tilt.className = 'inspect-tilt pin-sticker';
-    for (const name of ['--img', '--w']) tilt.style.setProperty(name, pin.style.getPropertyValue(name));
+    for (const name of ['--img', '--w', '--nx', '--ny', '--nw']) tilt.style.setProperty(name, pin.style.getPropertyValue(name));
     tilt.style.setProperty('--ar', (small.width / small.height).toFixed(4));
-    tilt.replaceChildren(copy('sticker-front'), part('span', 'sticker-gloss'), part('span', 'sticker-back'));
+    tilt.style.setProperty('--rt', Math.sqrt(small.width / small.height).toFixed(4));
+    const back = part('span', 'sticker-back');
+    if (document.fonts) document.fonts.load("16px 'Nothing You Could Do'").catch(() => {});
+    // The line written on the backing paper, if the sticker has one.
+    if (button.dataset.note) back.append(Object.assign(part('span', 'sticker-note'), { textContent: button.dataset.note }));
+    tilt.replaceChildren(copy('sticker-front'), part('span', 'sticker-gloss'), back);
     fly.prepend(cast);
 
     const name = Object.assign(document.createElement('h3'), { textContent: button.dataset.name || small.alt });
@@ -186,7 +191,9 @@
     const turn = Object.assign(part('button', 'sticker-turn'), { type: 'button', textContent: 'Turn over' });
     turn.addEventListener('click', turnOver);
     line.append(turn);
-    caption.replaceChildren(name, line);
+    // A sticker that points somewhere keeps its link in a hidden .pin-note, as the records do.
+    const note = pin.querySelector('.pin-note');
+    caption.replaceChildren(name, ...(note ? [...note.children].map((node) => node.cloneNode(true)) : []), line);
 
     active = { pin, source: small, cast };
     rx = ry = 0;

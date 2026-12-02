@@ -28,6 +28,8 @@ or plain `jekyll serve`, which bypass the prebuild.
   own `.inspect-stickers` dialog). Sticker images come from the `make-sticker` skill;
   sizes in `index.html` follow `stickers/stickers.json` (unpublished, with sources).
 - Fonts: exact local Source Sans 3 and Bootstrap Icons files; preserve metrics.
+  The sticker backs are written in Nothing You Could Do (`home-stickers.css`); each
+  line is the button's `data-note` in `index.html`, mirrored as `story` in the manifest.
 - Runtime JS: `theme.js`, `homeInteractions.js`, homepage `homeCats.js` (kittens)
   and `homePixel.js` (toggle sprites, kittens' scroll glance), and legacy-page
   `publications.js`. Homepage profile icons are Bootstrap Icons font glyphs.

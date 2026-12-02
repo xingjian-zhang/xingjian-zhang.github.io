@@ -158,7 +158,7 @@ rebuilt and from which assets.
 ## Worked examples (the first five)
 
 - `ikon-pass` — yellow art already on transparency: `finish` only, 80 mm.
-- `michigan-script-m` — a shop mockup with its own border and drop shadow on grey:
+- `muse` — a shop mockup with its own border and drop shadow on grey:
   `flat --pick '#3266cc'`, 55 mm. Keying the background would have kept the shadow.
 - `michigan-wolverine` — art with a white outline on navy: `cutout --fuzz 60`, then
   `finish --ink`, 60 mm.

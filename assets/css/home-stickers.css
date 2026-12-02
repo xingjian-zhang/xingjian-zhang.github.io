@@ -21,6 +21,20 @@
  * under prefers-reduced-motion, and here they are kept by choice.
  */
 
+/*
+ * The hand the backs are written in: Nothing You Could Do by Kimberly Geswein (SIL
+ * OFL, assets/fonts/NOTHING-YOU-COULD-DO-LICENSE.md), the Latin file as Google Fonts
+ * serves it. It is fetched when a sticker is first picked up (homeStickers.js), and a
+ * back stays unwritten rather than show another typeface while it loads.
+ */
+@font-face {
+  font-family: 'Nothing You Could Do';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(../fonts/nothing-you-could-do.woff2) format('woff2');
+}
+
 .stickers {
   --mm: 1px;
   --ox: 0;
@@ -141,8 +155,11 @@
   perspective: 1500px;
 }
 
+/* Held up, every sticker covers about the same area whatever its size on the wall:
+   --rt is the square root of its width over its height, so the width below gives a
+   long strip and a small round one the same amount of paper. */
 .inspect-tilt.pin-sticker {
-  --wide: min(78vw, calc(var(--w) * 5px), calc(46dvh * var(--ar, 1)));
+  --wide: min(78vw, calc(280px * var(--rt, 1)), calc(46dvh * var(--ar, 1)));
   width: var(--wide);
   cursor: pointer;
 }
@@ -203,10 +220,31 @@
 }
 
 /*
- * The back: the backing paper, with the slit it is peeled open along. It is blank
- * for now; this is where a line about the sticker will go.
+ * The back: the backing paper, with the slit it is peeled open along, and a line
+ * about the sticker written across the middle of it (data-note in index.html).
  */
-.sticker-back { transform: rotateY(180deg) translateZ(.2px); }
+.sticker-back {
+  display: grid;
+  place-items: center;
+  transform: rotateY(180deg) translateZ(.2px);
+}
+
+/*
+ * --nx and --ny (in sticker widths, set beside --x and --y) move the line onto the
+ * paper where a sticker's middle is a gap, and --nw sets how wide it may run.
+ */
+.sticker-note {
+  position: relative;
+  max-width: var(--nw, 62%);
+  translate: calc(var(--nx, 0) * var(--wide)) calc(var(--ny, 0) * var(--wide));
+  color: rgba(46, 52, 78, .9);
+  font-family: 'Nothing You Could Do', cursive;
+  font-size: clamp(12px, calc(var(--wide) * .062), 19px);
+  line-height: 1.35;
+  rotate: -2deg;
+  text-align: center;
+  text-wrap: balance;
+}
 
 /*
  * The back is the front seen from behind, so its outline is the front's mirrored. The
@@ -262,3 +300,11 @@
   background: rgba(243, 239, 230, .14);
   color: #f3efe6;
 }
+
+/*
+ * The line that says in plain words who the cloud sticker is for. It borrows the
+ * crate note's look and sits just above it.
+ */
+.stickers-note a { color: inherit; text-underline-offset: 2px; }
+.stickers-note a:hover { color: var(--accent, currentColor); }
+.stickers-note + .records-note { margin-top: 8px; }

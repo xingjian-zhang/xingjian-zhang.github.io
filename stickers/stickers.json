@@ -7,17 +7,19 @@
     "widthMm": 80.2,
     "borderMm": 2.5,
     "alt": "Ikon Pass sticker",
-    "source": "stickers/src/ikon-pass.orig.png"
+    "source": "stickers/src/ikon-pass.orig.png",
+    "story": "Too many mountains, never enough powder days."
   },
   {
-    "slug": "michigan-script-m",
-    "file": "assets/images/stickers/michigan-script-m.png",
+    "slug": "muse",
+    "file": "assets/images/stickers/muse.png",
     "width": 442,
     "height": 314,
     "widthMm": 55.2,
     "borderMm": 2.5,
-    "alt": "Blue script M sticker",
-    "source": "stickers/src/michigan-script-m.art.png"
+    "alt": "Muse sticker",
+    "source": "stickers/src/muse.art.png",
+    "story": "Inspiration exists, but it has to find you working. — Picasso"
   },
   {
     "slug": "michigan-wolverine",
@@ -28,7 +30,8 @@
     "borderMm": 2.5,
     "alt": "Vintage Michigan wolverine sticker",
     "source": "stickers/src/michigan-wolverine.art.png",
-    "ink": true
+    "ink": true,
+    "story": "Those who stay will be champions. — Bo Schembechler"
   },
   {
     "slug": "google-interns",
@@ -38,7 +41,8 @@
     "widthMm": 90.1,
     "borderMm": 1.5,
     "alt": "#GoogleInterns sticker",
-    "source": "stickers/src/google-interns.art.png"
+    "source": "stickers/src/google-interns.art.png",
+    "story": "Don’t be evil."
   },
   {
     "slug": "meta",
@@ -48,7 +52,8 @@
     "widthMm": 70.2,
     "borderMm": 2.5,
     "alt": "Meta sticker",
-    "source": "stickers/src/vendor/meta/Meta_Platforms_Inc._logo.svg"
+    "source": "stickers/src/vendor/meta/Meta_Platforms_Inc._logo.svg",
+    "story": "Move fast and break things."
   },
   {
     "slug": "fc-jtu",
@@ -58,7 +63,8 @@
     "widthMm": 45.2,
     "borderMm": 2.5,
     "alt": "FC JTU Silicon Valley crest sticker",
-    "source": "stickers/src/fc-jtu.art.png"
+    "source": "stickers/src/fc-jtu.art.png",
+    "story": "Playing football is very simple, but playing simple football is the hardest thing there is. — Cruyff"
   },
   {
     "slug": "hala-madrid",
@@ -68,7 +74,8 @@
     "widthMm": 70.1,
     "borderMm": 2.5,
     "alt": "Hala Madrid! sticker",
-    "source": "stickers/src/hala-madrid.art.png"
+    "source": "stickers/src/hala-madrid.art.png",
+    "story": "Ninety minutes at the Bernabéu is a very long time."
   },
   {
     "slug": "italy-21",
@@ -77,8 +84,9 @@
     "height": 451,
     "widthMm": 60.2,
     "borderMm": 2.5,
-    "alt": "Italy number 21 footballer sticker",
-    "source": "stickers/src/italy-21.art.png"
+    "alt": "Andrea Pirlo sticker",
+    "source": "stickers/src/italy-21.art.png",
+    "story": "I think, therefore I play. — Pirlo"
   },
   {
     "slug": "necktie",
@@ -87,8 +95,9 @@
     "height": 545,
     "widthMm": 60.2,
     "borderMm": 2.5,
-    "alt": "Patterned necktie sticker",
-    "source": "stickers/src/necktie.art.png"
+    "alt": "Horrific Necktie sticker",
+    "source": "stickers/src/necktie.art.png",
+    "story": "Let’s bail! Time to push the EJECT button."
   },
   {
     "slug": "disco-elysium",
@@ -99,7 +108,8 @@
     "borderMm": 2.5,
     "alt": "Disco Elysium sticker",
     "source": "stickers/src/disco-elysium.art.png",
-    "ink": true
+    "ink": true,
+    "story": "In dark times, should the stars also go out?"
   },
   {
     "slug": "keep-on-keeping-on",
@@ -110,7 +120,8 @@
     "borderMm": 2.5,
     "alt": "Keep On Keeping On sticker",
     "source": "stickers/src/keep-on-keeping-on.art.png",
-    "ink": true
+    "ink": true,
+    "story": "Don’t be so serious. Keep on keeping on."
   },
   {
     "slug": "bouldy",
@@ -121,7 +132,8 @@
     "borderMm": 2.5,
     "alt": "Bouldy Believes in You sticker",
     "source": "stickers/src/bouldy.art.png",
-    "ink": true
+    "ink": true,
+    "story": "One must imagine Sisyphus happy. — Camus"
   },
   {
     "slug": "va-11-hall-a",
@@ -132,7 +144,8 @@
     "borderMm": 0.5,
     "alt": "VA-11 HALL-A sticker",
     "source": "stickers/src/va-11-hall-a.art.png",
-    "ink": true
+    "ink": true,
+    "story": "Time to mix drinks and change lives."
   },
   {
     "slug": "teddy-bear",
@@ -141,8 +154,9 @@
     "height": 261,
     "widthMm": 31.9,
     "borderMm": 2.5,
-    "alt": "Teddy bear sticker",
-    "source": "stickers/src/teddy-bear.art.png"
+    "alt": "Tougher Times sticker",
+    "source": "stickers/src/teddy-bear.art.png",
+    "story": "“I think I’m gonna find it.” “You’re terrible.”"
   },
   {
     "slug": "ammonite",
@@ -151,8 +165,9 @@
     "height": 247,
     "widthMm": 32,
     "borderMm": 2.5,
-    "alt": "Ammonite shell sticker",
-    "source": "stickers/src/ammonite.art.png"
+    "alt": "Gesture of the Drowned sticker",
+    "source": "stickers/src/ammonite.art.png",
+    "story": "Fossils. Remnants. How cruel."
   },
   {
     "slug": "kojima-productions",
@@ -162,6 +177,18 @@
     "widthMm": 55,
     "borderMm": 2.5,
     "alt": "Kojima Productions sticker",
-    "source": "stickers/src/kojima-productions.art.png"
+    "source": "stickers/src/kojima-productions.art.png",
+    "story": "70% of my body is made of movies. — Hideo Kojima"
+  },
+  {
+    "slug": "cloud",
+    "file": "assets/images/stickers/cloud.png",
+    "width": 354,
+    "height": 226,
+    "widthMm": 44.2,
+    "borderMm": 2.5,
+    "alt": "Pixel cloud sticker",
+    "source": "stickers/src/cloud.mjs",
+    "story": "The best product designer I know is looking for her next role."
   }
 ]
