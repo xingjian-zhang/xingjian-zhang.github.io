@@ -83,7 +83,7 @@
                 <h2 id="internships-title">Research Experience</h2>
             </div>
             <div class="timeline">
-                <article>
+                <article data-sticker-spot="meta">
                     <div>
                         <h3>Meta Superintelligence Labs</h3>
                         <p>Muse Product Post Training</p>
@@ -94,7 +94,7 @@
                         </ul>
                     </div>
                 </article>
-                <article>
+                <article data-sticker-spot="google">
                     <div>
                         <h3>Google DeepMind</h3>
                         <p>GDM STAR</p>
@@ -150,7 +150,9 @@
             window, above the crate's note on a narrow one. Sizes come from
             stickers/stickers.json: --w is a sticker's width in millimetres, --x and --y
             where it sits, --r its angle and --z which lies on top (home-stickers.css,
-            homeStickers.js).
+            homeStickers.js). A sticker with data-spot is stuck instead just after the
+            name of the Research Experience entry with the same data-sticker-spot, where
+            there is room for it.
         -->
         <ul class="stickers" aria-label="Stickers">
             <li class="sticker" style="--w:55.8;--x:78;--y:54;--r:8deg;--z:1;--img:url(/assets/images/stickers/keep-on-keeping-on.png)">
@@ -163,7 +165,7 @@
                     <img src="assets/images/stickers/necktie.png" alt="Horrific Necktie sticker" width="438" height="499" loading="lazy" decoding="async">
                 </button>
             </li>
-            <li class="sticker" style="--w:55.2;--x:128;--y:0;--r:-13deg;--z:3;--img:url(/assets/images/stickers/muse.png)">
+            <li class="sticker" data-spot="meta" style="--w:55.2;--x:128;--y:0;--r:-13deg;--z:3;--img:url(/assets/images/stickers/muse.png)">
                 <button class="sticker-button" type="button" data-name="Muse" data-note="Inspiration exists, but it has to find you working. — Picasso">
                     <img src="assets/images/stickers/muse.png" alt="Muse sticker" width="442" height="314" loading="lazy" decoding="async">
                 </button>
@@ -228,7 +230,7 @@
                     <img src="assets/images/stickers/bouldy.png" alt="Bouldy Believes in You sticker" width="421" height="453" loading="lazy" decoding="async">
                 </button>
             </li>
-            <li class="sticker" style="--w:92.4;--x:-1;--y:141;--r:3deg;--z:7;--img:url(/assets/images/stickers/google-interns.png)">
+            <li class="sticker" data-spot="google" style="--w:92.4;--x:-1;--y:141;--r:3deg;--z:7;--img:url(/assets/images/stickers/google-interns.png)">
                 <button class="sticker-button" type="button" data-name="#GoogleInterns" data-note="Don’t be evil.">
                     <img src="assets/images/stickers/google-interns.png" alt="#GoogleInterns sticker" width="739" height="131" loading="lazy" decoding="async">
                 </button>

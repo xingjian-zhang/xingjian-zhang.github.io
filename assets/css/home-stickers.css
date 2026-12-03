@@ -19,7 +19,8 @@
  *
  * With a mouse a sticker can be dragged off the pile and stuck anywhere on the page.
  * It then belongs to .stickers-loose, a layer over the whole page that is made when
- * the first one is moved, and is placed there in pixels.
+ * the first one is moved, and is placed there in pixels. The company stickers start
+ * out there, just after the names of their entries (homeStickers.js).
  *
  * Transitions are marked !important because styles.css cuts every transition short
  * under prefers-reduced-motion, and here they are kept by choice.

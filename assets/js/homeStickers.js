@@ -9,6 +9,11 @@
 // made when the first one is moved) and stays where it is put until the page is
 // loaded again. Touch keeps the tap alone, so a finger on a sticker still scrolls.
 //
+// The company stickers (data-spot) start out already on that layer, stuck just after
+// the name of their entry under Research Experience (data-sticker-spot). They follow
+// the name as the window changes, go back to the pile when the entry has no room for
+// them beside it, and stay put once someone has moved one by hand.
+//
 // It has its own dialog (.inspect-stickers) beside the records' one, and shares that
 // one's look (home-records.css) but none of its script.
 //
@@ -286,6 +291,7 @@
     carry.sx = window.scrollX;
     carry.sy = window.scrollY;
     carry.moving = true;
+    placed.add(pin);
     pin.style.setProperty('--z', ++above);
     place();
     if (pin.parentNode !== sheet) sheet.append(pin);
@@ -324,6 +330,47 @@
     carried = true;
     setTimeout(() => { carried = false; });
   }
+
+  // ---- Stuck beside the work they came from ----
+
+  const GAP = 32; // Between the end of the name and the sticker, in pixels
+  const spotted = [...board.querySelectorAll('.sticker[data-spot]')];
+  const placed = new WeakSet(); // Stickers someone has moved by hand, which are left where they are put
+
+  function spot() {
+    for (const pin of spotted) {
+      if (placed.has(pin) || (carry && carry.pin === pin) || pin.classList.contains('is-lifted')) continue;
+      const entry = document.querySelector(`[data-sticker-spot="${pin.dataset.spot}"]`);
+      const heading = entry && entry.querySelector('h3');
+      let name = null;
+      if (heading) {
+        const text = document.createRange();
+        text.selectNodeContents(heading);
+        name = text.getBoundingClientRect();
+      }
+      const row = entry && entry.getBoundingClientRect();
+      if (!name || name.right + GAP + pin.offsetWidth > row.right) {
+        // Back to its place in the pile, which its --x and --y still give.
+        if (pin.parentNode !== board) {
+          pin.style.removeProperty('left');
+          pin.style.removeProperty('top');
+          board.append(pin);
+        }
+        continue;
+      }
+      const sheet = layer();
+      if (pin.parentNode !== sheet) sheet.append(pin);
+      const page = sheet.getBoundingClientRect();
+      // Just after the name, its top level with the top of the line.
+      pin.style.left = `${(name.right - page.left + GAP).toFixed(1)}px`;
+      pin.style.top = `${(name.top - page.top - 4).toFixed(1)}px`;
+    }
+  }
+
+  spot();
+  window.addEventListener('resize', spot);
+  // Web fonts can move the entries once they arrive.
+  if (document.fonts) document.fonts.ready.then(spot);
 
   board.addEventListener('click', pick);
   board.addEventListener('pointerdown', press);
