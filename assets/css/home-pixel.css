@@ -1,6 +1,6 @@
 /*
  * Homepage pixel style, matching the kittens' sprites: outlined bio card with
- * a hard shadow, stepped portrait frame, 12x12 toggle sprites. Loaded after
+ * a hard shadow, stepped portrait frame. Loaded after
  * home-motion.css and scoped under the .pixel class that index.html sets on
  * <html>, so no other page is affected.
  */
@@ -112,14 +112,8 @@ html.pixel { overflow-x: clip; }
   clip-path: var(--px-step-1);
 }
 
-/* ---- Icons: font glyphs with a stepped hover; 12x12 sprites on the toggle ---- */
+/* ---- Icons: font glyphs with a stepped hover ---- */
 
-.pixel .px-glyph {
-  display: block;
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
-}
 .pixel .profile-icon i,
 .pixel .profile-icon:hover i {
   transform: none;
@@ -128,13 +122,3 @@ html.pixel { overflow-x: clip; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .pixel .profile-icon:hover i { transform: translateY(-2px); }
 }
-
-/* The vector sun/moon stays until homePixel.js has added the sprites. */
-.pixel .theme-toggle:has(.px-glyph) .theme-icon { display: none; }
-.pixel .theme-toggle {
-  border-radius: 0;
-  clip-path: var(--px-step-1);
-}
-.pixel .px-dark,
-.pixel[data-theme="dark"] .px-light { display: none; }
-.pixel[data-theme="dark"] .px-dark { display: block; }

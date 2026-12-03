@@ -1,8 +1,8 @@
 // Stickers (homepage): a pile of stickers in the corner of the page. Press one and it
 // is peeled off, a corner first, and held in the middle of the window. There it turns
 // to follow the mouse (a drag on touch screens, or the arrow keys) under a light that
-// stays put, and the light slides across its laminate. A click on it, or the button
-// under it, turns it over. Esc or a click outside sticks it back down.
+// stays put, and the light slides across its laminate. A click on it, or Enter or
+// space, turns it over. Esc or a click outside sticks it back down.
 //
 // It has its own dialog (.inspect-stickers) beside the records' one, and shares that
 // one's look (home-records.css) but none of its script.
@@ -187,13 +187,9 @@
     fly.prepend(cast);
 
     const name = Object.assign(document.createElement('h3'), { textContent: button.dataset.name || small.alt });
-    const line = part('p', 'pin-link');
-    const turn = Object.assign(part('button', 'sticker-turn'), { type: 'button', textContent: 'Turn over' });
-    turn.addEventListener('click', turnOver);
-    line.append(turn);
     // A sticker that points somewhere keeps its link in a hidden .pin-note, as the records do.
     const note = pin.querySelector('.pin-note');
-    caption.replaceChildren(name, ...(note ? [...note.children].map((node) => node.cloneNode(true)) : []), line);
+    caption.replaceChildren(name, ...(note ? [...note.children].map((node) => node.cloneNode(true)) : []));
 
     active = { pin, source: small, cast };
     rx = ry = 0;
@@ -304,6 +300,12 @@
   stage.addEventListener('pointercancel', release);
 
   dialog.addEventListener('keydown', (event) => {
+    // Enter or space turns it over, unless a link or the close button has the focus.
+    if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a, button')) {
+      event.preventDefault();
+      if (!event.repeat) turnOver();
+      return;
+    }
     const key = KEYS[event.key];
     if (!key) return;
     event.preventDefault();

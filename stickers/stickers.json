@@ -36,10 +36,10 @@
   {
     "slug": "google-interns",
     "file": "assets/images/stickers/google-interns.png",
-    "width": 721,
-    "height": 115,
-    "widthMm": 90.1,
-    "borderMm": 1.5,
+    "width": 739,
+    "height": 131,
+    "widthMm": 92.4,
+    "borderMm": 2.5,
     "alt": "#GoogleInterns sticker",
     "source": "stickers/src/google-interns.art.png",
     "story": "Don’t be evil."
@@ -80,23 +80,23 @@
   {
     "slug": "italy-21",
     "file": "assets/images/stickers/italy-21.png",
-    "width": 482,
-    "height": 451,
-    "widthMm": 60.2,
-    "borderMm": 2.5,
+    "width": 443,
+    "height": 405,
+    "widthMm": 55.4,
+    "borderMm": 0.8,
     "alt": "Andrea Pirlo sticker",
-    "source": "stickers/src/italy-21.art.png",
+    "source": "stickers/src/italy-21.trim.png",
     "story": "I think, therefore I play. — Pirlo"
   },
   {
     "slug": "necktie",
     "file": "assets/images/stickers/necktie.png",
-    "width": 482,
-    "height": 545,
-    "widthMm": 60.2,
-    "borderMm": 2.5,
+    "width": 438,
+    "height": 499,
+    "widthMm": 54.8,
+    "borderMm": 0.8,
     "alt": "Horrific Necktie sticker",
-    "source": "stickers/src/necktie.art.png",
+    "source": "stickers/src/necktie.trim.png",
     "story": "Let’s bail! Time to push the EJECT button."
   },
   {
@@ -150,9 +150,9 @@
   {
     "slug": "teddy-bear",
     "file": "assets/images/stickers/teddy-bear.png",
-    "width": 255,
-    "height": 261,
-    "widthMm": 31.9,
+    "width": 254,
+    "height": 260,
+    "widthMm": 31.8,
     "borderMm": 2.5,
     "alt": "Tougher Times sticker",
     "source": "stickers/src/teddy-bear.art.png",
@@ -181,14 +181,15 @@
     "story": "70% of my body is made of movies. — Hideo Kojima"
   },
   {
-    "slug": "cloud",
-    "file": "assets/images/stickers/cloud.png",
-    "width": 354,
-    "height": 226,
-    "widthMm": 44.2,
+    "slug": "rachel",
+    "file": "assets/images/stickers/rachel.png",
+    "width": 410,
+    "height": 456,
+    "widthMm": 51.2,
     "borderMm": 2.5,
-    "alt": "Pixel cloud sticker",
-    "source": "stickers/src/cloud.mjs",
+    "alt": "Sticker of Rachel filming with a camcorder",
+    "source": "stickers/src/rachel.art.png",
+    "ink": true,
     "story": "The best product designer I know is looking for her next role."
   }
 ]

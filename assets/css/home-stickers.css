@@ -113,12 +113,13 @@
   filter: drop-shadow(0 0 .5px rgba(22, 20, 15, .45)) drop-shadow(0 3px 3px rgba(22, 20, 15, .26));
 }
 
+/* On the dark page white paper glares, so the stickers are turned down a little. */
 :root[data-theme="dark"] .sticker-button img {
-  filter: drop-shadow(0 0 .5px rgba(0, 0, 0, .8)) drop-shadow(0 1px 1.5px rgba(0, 0, 0, .6));
+  filter: brightness(.84) drop-shadow(0 0 .5px rgba(0, 0, 0, .8)) drop-shadow(0 1px 1.5px rgba(0, 0, 0, .6));
 }
 
 :root[data-theme="dark"] .sticker:hover .sticker-button img {
-  filter: drop-shadow(0 0 .5px rgba(0, 0, 0, .8)) drop-shadow(0 3px 3px rgba(0, 0, 0, .65));
+  filter: brightness(.84) drop-shadow(0 0 .5px rgba(0, 0, 0, .8)) drop-shadow(0 3px 3px rgba(0, 0, 0, .65));
 }
 
 /*
@@ -281,30 +282,3 @@
 }
 
 .inspect.is-in .sticker-cast { opacity: .7; }
-
-/* The one control in the caption: turning the sticker over without a mouse. */
-.sticker-turn {
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: rgba(243, 239, 230, .82);
-  font: inherit;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.sticker-turn:hover,
-.sticker-turn:focus-visible {
-  background: rgba(243, 239, 230, .14);
-  color: #f3efe6;
-}
-
-/*
- * The line that says in plain words who the cloud sticker is for. It borrows the
- * crate note's look and sits just above it.
- */
-.stickers-note a { color: inherit; text-underline-offset: 2px; }
-.stickers-note a:hover { color: var(--accent, currentColor); }
-.stickers-note + .records-note { margin-top: 8px; }
