@@ -25,7 +25,8 @@ or plain `jekyll serve`, which bypass the prebuild.
   order and specificity unchanged during cleanup.
 - Homepage foot: `home-records.css`/`homeRecords.js` (record crate and the shared
   `.inspect` look), then `home-stickers.css`/`homeStickers.js` (sticker corner, its
-  own `.inspect-stickers` dialog). Sticker images come from the `make-sticker` skill;
+  own `.inspect-stickers` dialog, and `.stickers-loose`, the page-wide layer a sticker
+  joins when dragged off the pile; nothing is kept across loads). Sticker images come from the `make-sticker` skill;
   sizes in `index.html` follow `stickers/stickers.json` (unpublished, with sources).
 - Fonts: exact local Source Sans 3 and Bootstrap Icons files; preserve metrics.
   The sticker backs are written in Nothing You Could Do (`home-stickers.css`); each

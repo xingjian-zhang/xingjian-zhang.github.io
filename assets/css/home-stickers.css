@@ -17,6 +17,10 @@
  * On a narrow one there is no room beside the crate, so the same pile sits in the
  * page's flow above the crate's note, with nothing cut off.
  *
+ * With a mouse a sticker can be dragged off the pile and stuck anywhere on the page.
+ * It then belongs to .stickers-loose, a layer over the whole page that is made when
+ * the first one is moved, and is placed there in pixels.
+ *
  * Transitions are marked !important because styles.css cuts every transition short
  * under prefers-reduced-motion, and here they are kept by choice.
  */
@@ -65,6 +69,27 @@
   }
 }
 
+/*
+ * The page itself, for stickers taken off the pile: as large as the page and cut at
+ * its edges, so a sticker put down half off it cannot make the page any longer. It
+ * lies over the page's content and under the bar at the top.
+ */
+.stickers-loose {
+  --mm: 1px;
+  position: absolute;
+  z-index: 18;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  list-style: none;
+  pointer-events: none;
+}
+
+@media (min-width: 1000px) {
+  .stickers-loose { --mm: 1.1px; }
+}
+
 .sticker {
   position: absolute;
   z-index: var(--z, 1);
@@ -72,10 +97,21 @@
   top: calc((var(--y) + var(--oy)) * var(--mm));
   width: calc(var(--w) * var(--mm));
   rotate: var(--r, 0deg);
-  transition: translate .18s cubic-bezier(.3, 0, .2, 1) !important;
+  transition: translate .18s cubic-bezier(.3, 0, .2, 1), scale .18s cubic-bezier(.3, 0, .2, 1) !important;
 }
 
 .sticker:hover { translate: 0 -2px; }
+
+/* Carried in the hand it is a little nearer, and its shadow falls further (below). */
+.sticker.is-carried { scale: 1.06; }
+
+:root.is-carrying { user-select: none; -webkit-user-select: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .sticker .sticker-button { cursor: grab; }
+  :root.is-carrying,
+  :root.is-carrying .sticker-button { cursor: grabbing; }
+}
 
 .sticker-button {
   position: relative;
@@ -120,6 +156,14 @@
 
 :root[data-theme="dark"] .sticker:hover .sticker-button img {
   filter: brightness(.84) drop-shadow(0 0 .5px rgba(0, 0, 0, .8)) drop-shadow(0 3px 3px rgba(0, 0, 0, .65));
+}
+
+.sticker.is-carried .sticker-button img {
+  filter: drop-shadow(0 0 .5px rgba(22, 20, 15, .45)) drop-shadow(0 9px 9px rgba(22, 20, 15, .28));
+}
+
+:root[data-theme="dark"] .sticker.is-carried .sticker-button img {
+  filter: brightness(.84) drop-shadow(0 0 .5px rgba(0, 0, 0, .8)) drop-shadow(0 9px 9px rgba(0, 0, 0, .7));
 }
 
 /*

@@ -4,6 +4,11 @@
 // stays put, and the light slides across its laminate. A click on it, or Enter or
 // space, turns it over. Esc or a click outside sticks it back down.
 //
+// With a mouse or a pen a sticker can also be dragged off the pile and stuck down
+// anywhere on the page. It moves to a layer laid over the whole page (.stickers-loose,
+// made when the first one is moved) and stays where it is put until the page is
+// loaded again. Touch keeps the tap alone, so a finger on a sticker still scrolls.
+//
 // It has its own dialog (.inspect-stickers) beside the records' one, and shares that
 // one's look (home-records.css) but none of its script.
 //
@@ -233,10 +238,107 @@
     }, wait);
   }
 
-  board.addEventListener('click', (event) => {
+  // ---- Moving them about the page ----
+
+  const SLIP = 5; // How far the pointer may move, in pixels, and still be a click.
+  const root = document.documentElement;
+  let loose = null; // The layer over the page that moved stickers are stuck to
+  let carry = null; // A press on a sticker, and the sticker itself once it is being moved
+  let carried = false; // Did the press that just ended move a sticker?
+  let above = 100; // The last sticker put down lies on top
+
+  function pick(event) {
     const button = event.target.closest('.sticker-button');
-    if (button) open(button, event);
+    if (!button) return;
+    // The click that ends a move puts the sticker down; it does not pick it up.
+    if (carried) carried = false;
+    else open(button, event);
+  }
+
+  function press(event) {
+    carried = false;
+    const button = event.target.closest('.sticker-button');
+    if (!button || carry || event.pointerType === 'touch' || event.button !== 0) return;
+    carry = { button, pin: button.closest('.sticker'), id: event.pointerId, x: event.clientX, y: event.clientY, cx: event.clientX, cy: event.clientY, moving: false };
+  }
+
+  function layer() {
+    if (loose) return loose;
+    loose = Object.assign(document.createElement('ul'), { className: 'stickers-loose' });
+    loose.setAttribute('aria-label', 'Stickers moved about the page');
+    loose.addEventListener('click', pick);
+    loose.addEventListener('pointerdown', press);
+    loose.addEventListener('dragstart', (event) => event.preventDefault());
+    document.body.append(loose);
+    return loose;
+  }
+
+  // The sticker comes off whatever it is stuck to, the pile or the page, and is from
+  // then on placed in pixels from the top left corner of the page.
+  function lift() {
+    const { pin, button } = carry;
+    const focused = document.activeElement === button;
+    const sheet = layer();
+    const home = pin.parentNode.getBoundingClientRect();
+    const page = sheet.getBoundingClientRect();
+    carry.left = home.left - page.left + pin.offsetLeft;
+    carry.top = home.top - page.top + pin.offsetTop;
+    carry.sx = window.scrollX;
+    carry.sy = window.scrollY;
+    carry.moving = true;
+    pin.style.setProperty('--z', ++above);
+    place();
+    if (pin.parentNode !== sheet) sheet.append(pin);
+    if (focused) button.focus({ preventScroll: true });
+    // Moving a node lets go of the pointer, so it is taken hold of only now.
+    try { button.setPointerCapture(carry.id); } catch { /* The pointer is already gone. */ }
+    pin.classList.add('is-carried');
+    root.classList.add('is-carrying');
+  }
+
+  // It follows the pointer, and the page if that is scrolled under it. Its middle stays
+  // on the page, so that there is always something left to take hold of.
+  function place() {
+    const { pin } = carry;
+    const sheet = layer();
+    const within = (value, most) => Math.min(most, Math.max(0, value));
+    const half = { x: pin.offsetWidth / 2, y: pin.offsetHeight / 2 };
+    const left = carry.left + carry.cx - carry.x + window.scrollX - carry.sx;
+    const top = carry.top + carry.cy - carry.y + window.scrollY - carry.sy;
+    pin.style.left = `${(within(left + half.x, sheet.offsetWidth) - half.x).toFixed(1)}px`;
+    pin.style.top = `${(within(top + half.y, sheet.offsetHeight) - half.y).toFixed(1)}px`;
+  }
+
+  function drop(event) {
+    if (!carry || event.pointerId !== carry.id) return;
+    const { pin, button, moving } = carry;
+    carry = null;
+    if (!moving) return;
+    pin.classList.remove('is-carried');
+    root.classList.remove('is-carrying');
+    // Pressed down where it is let go.
+    button.animate(
+      [{ scale: '1' }, { scale: '.975', offset: .5 }, { scale: '1' }],
+      { duration: 220, easing: 'cubic-bezier(.3, 0, .2, 1)' },
+    );
+    carried = true;
+    setTimeout(() => { carried = false; });
+  }
+
+  board.addEventListener('click', pick);
+  board.addEventListener('pointerdown', press);
+  board.addEventListener('dragstart', (event) => event.preventDefault());
+  document.addEventListener('pointermove', (event) => {
+    if (!carry || event.pointerId !== carry.id) return;
+    carry.cx = event.clientX;
+    carry.cy = event.clientY;
+    if (!carry.moving && Math.hypot(carry.cx - carry.x, carry.cy - carry.y) > SLIP) lift();
+    if (carry.moving) place();
   });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) document.addEventListener(type, drop);
+  window.addEventListener('scroll', () => {
+    if (carry && carry.moving) place();
+  }, { passive: true });
 
   // The page behind stays where it is while a sticker is held up.
   for (const type of ['wheel', 'touchmove']) dialog.addEventListener(type, (event) => event.preventDefault(), { passive: false });
