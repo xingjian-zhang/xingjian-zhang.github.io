@@ -28,7 +28,8 @@ or plain `jekyll serve`, which bypass the prebuild.
   own `.inspect-stickers` dialog, and `.stickers-loose`, the page-wide layer a sticker
   joins when dragged off the pile; nothing is kept across loads). The `data-spot`
   stickers start on that layer just after the name of the matching
-  `data-sticker-spot` Research Experience entry, where it fits. Sticker images come from the `make-sticker` skill;
+  `data-sticker-spot` Research Experience entry, where it fits (`portrait`: on the
+  portrait frame's bottom right corner, when it is at least twice the sticker's width). Sticker images come from the `make-sticker` skill;
   sizes in `index.html` follow `stickers/stickers.json` (unpublished, with sources).
 - Fonts: exact local Source Sans 3 and Bootstrap Icons files; preserve metrics.
   The sticker backs are written in Nothing You Could Do (`home-stickers.css`); each

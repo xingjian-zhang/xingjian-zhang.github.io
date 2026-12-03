@@ -28,7 +28,7 @@
         <section class="intro" id="top" aria-labelledby="intro-title">
             <canvas id="cats" class="intro-cats" aria-hidden="true"></canvas>
             <div class="intro-photo">
-                <div class="avatar-frame" tabindex="0" role="group" aria-label="Portrait of Xingjian Zhang">
+                <div class="avatar-frame" data-sticker-spot="portrait" tabindex="0" role="group" aria-label="Portrait of Xingjian Zhang">
                     <div class="avatar-visual">
                         <img src="assets/images/profile-photo.jpg" alt="Xingjian Zhang" class="avatar" width="886" height="886">
                     </div>
@@ -152,7 +152,8 @@
             where it sits, --r its angle and --z which lies on top (home-stickers.css,
             homeStickers.js). A sticker with data-spot is stuck instead just after the
             name of the Research Experience entry with the same data-sticker-spot, where
-            there is room for it.
+            there is room for it; data-spot="portrait" is stuck on the portrait's
+            bottom right corner instead.
         -->
         <ul class="stickers" aria-label="Stickers">
             <li class="sticker" style="--w:55.8;--x:78;--y:54;--r:8deg;--z:1;--img:url(/assets/images/stickers/keep-on-keeping-on.png)">
@@ -180,9 +181,9 @@
                     <img src="assets/images/stickers/fc-jtu.png" alt="FC JTU Silicon Valley crest sticker" width="362" height="536" loading="lazy" decoding="async">
                 </button>
             </li>
-            <li class="sticker" style="--w:59.1;--x:176;--y:76;--r:9deg;--z:4;--img:url(/assets/images/stickers/michigan-wolverine.png)">
+            <li class="sticker" data-spot="portrait" style="--w:59.1;--x:176;--y:76;--r:9deg;--z:4;--img:url(/assets/images/stickers/michigan-wolverine.png)">
                 <button class="sticker-button" type="button" data-name="Michigan wolverine" data-note="Those who stay will be champions. — Bo Schembechler">
-                    <img src="assets/images/stickers/michigan-wolverine.png" alt="Vintage Michigan wolverine sticker" width="473" height="491" loading="lazy" decoding="async">
+                    <img src="assets/images/stickers/michigan-wolverine.png" alt="Vintage Michigan wolverine sticker" width="473" height="491" loading="eager" decoding="async">
                 </button>
             </li>
             <li class="sticker" style="--w:80.2;--x:2;--y:100;--r:-7deg;--z:4;--img:url(/assets/images/stickers/ikon-pass.png)">

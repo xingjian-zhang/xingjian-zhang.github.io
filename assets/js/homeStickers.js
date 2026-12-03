@@ -12,7 +12,8 @@
 // The company stickers (data-spot) start out already on that layer, stuck just after
 // the name of their entry under Research Experience (data-sticker-spot). They follow
 // the name as the window changes, go back to the pile when the entry has no room for
-// them beside it, and stay put once someone has moved one by hand.
+// them beside it, and stay put once someone has moved one by hand. The wolverine
+// (data-spot="portrait") is stuck the same way on the portrait's bottom right corner.
 //
 // It has its own dialog (.inspect-stickers) beside the records' one, and shares that
 // one's look (home-records.css) but none of its script.
@@ -341,6 +342,28 @@
     for (const pin of spotted) {
       if (placed.has(pin) || (carry && carry.pin === pin) || pin.classList.contains('is-lifted')) continue;
       const entry = document.querySelector(`[data-sticker-spot="${pin.dataset.spot}"]`);
+      if (entry && entry.classList.contains('avatar-frame')) {
+        // Half over the portrait's bottom edge, toward its right corner, as a
+        // sticker slapped on a framed photo. On a phone the portrait is too small
+        // for it, so it stays in the pile.
+        const frame = entry.getBoundingClientRect();
+        if (frame.width < pin.offsetWidth * 2) {
+          if (pin.parentNode !== board) {
+            pin.style.removeProperty('left');
+            pin.style.removeProperty('top');
+            board.append(pin);
+          }
+          continue;
+        }
+        const sheet = layer();
+        if (pin.parentNode !== sheet) sheet.append(pin);
+        const page = sheet.getBoundingClientRect();
+        const cx = frame.right - frame.width * 0.32 - page.left;
+        const cy = frame.bottom - frame.width * 0.04 - page.top;
+        pin.style.left = `${(cx - pin.offsetWidth / 2).toFixed(1)}px`;
+        pin.style.top = `${(cy - pin.offsetHeight / 2).toFixed(1)}px`;
+        continue;
+      }
       const heading = entry && entry.querySelector('h3');
       let name = null;
       if (heading) {
