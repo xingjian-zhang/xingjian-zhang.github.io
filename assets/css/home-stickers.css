@@ -327,3 +327,33 @@
 }
 
 .inspect.is-in .sticker-cast { opacity: .7; }
+
+/*
+ * A caption link that is the point of its sticker (the blank one's, to the form for
+ * sending a sticker): a button of the caption's own paper colour, so it is seen first.
+ */
+.inspect-stickers .inspect-caption .pin-action {
+  margin-top: 14px;
+  font: var(--type-title);
+}
+
+.inspect-stickers .pin-action a {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: #f3efe6;
+  color: #1e1c19;
+  text-decoration: none;
+  transition: background-color .15s ease !important;
+}
+
+.inspect-stickers .pin-action a:hover,
+.inspect-stickers .pin-action a:focus-visible {
+  background: #d4a365;
+  color: #1e1c19;
+}
+
+.inspect-stickers .pin-action a:focus-visible {
+  outline: 2px solid #f3efe6;
+  outline-offset: 3px;
+}
