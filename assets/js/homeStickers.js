@@ -4,6 +4,9 @@
 // stays put, and the light slides across its laminate. A click on it, or Enter or
 // space, turns it over. Esc or a click outside sticks it back down.
 //
+// While one is held up the address ends in #sticker- and its file's name, and a page
+// opened at such an address holds that sticker up at once, so one can be sent to someone.
+//
 // With a mouse or a pen a sticker can also be dragged off the pile and stuck down
 // anywhere on the page. It moves to a layer laid over the whole page (.stickers-loose,
 // made when the first one is moved) and stays where it is put until the page is
@@ -151,10 +154,18 @@
     frame = requestAnimationFrame(tick);
   }
 
+  // The address of a sticker held up: #sticker- and the name of its picture's file.
+  const MARK = '#sticker-';
+  const slug = (pin) => (pin.querySelector('img').getAttribute('src').match(/([^/]+)\.png$/) || [])[1];
+  const address = (hash) => {
+    try { history.replaceState(history.state, '', hash || location.pathname + location.search); } catch { /* Not allowed here. */ }
+  };
+
   function reset() {
     cancelAnimationFrame(frame);
     dialog.classList.remove('is-in');
     if (active) {
+      if (location.hash.startsWith(MARK)) address('');
       active.pin.classList.remove('is-lifted');
       active.cast.remove();
     }
@@ -203,6 +214,7 @@
     caption.replaceChildren(name, ...(note ? [...note.children].map((node) => node.cloneNode(true)) : []));
 
     active = { pin, source: small, cast };
+    if (slug(pin)) address(MARK + slug(pin));
     rx = ry = 0;
     vx = vy = hold.x = hold.y = 0;
     // Start from where the mouse already is, so the sticker does not wait for it to move.
@@ -489,4 +501,20 @@
     hold[key[0]] = 0;
     idleFrom = performance.now();
   });
+
+  // A page opened at a sticker's address holds that sticker up, and so does a page
+  // already open when the address is changed to one.
+  const summon = () => {
+    if (!location.hash.startsWith(MARK)) return;
+    const wanted = location.hash.slice(MARK.length);
+    const pin = [...document.querySelectorAll('.sticker')].find((item) => slug(item) === wanted);
+    if (!pin || (active && active.pin === pin)) return;
+    if (dialog.open) {
+      reset();
+      dialog.close();
+    }
+    open(pin.querySelector('.sticker-button'), {});
+  };
+  window.addEventListener('hashchange', summon);
+  summon();
 })();

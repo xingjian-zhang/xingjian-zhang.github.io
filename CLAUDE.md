@@ -36,6 +36,8 @@ or plain `jekyll serve`, which bypass the prebuild.
   line is the button's `data-note` in `index.html`, mirrored as `story` in the manifest.
   Friends send stickers through the issue form `.github/ISSUE_TEMPLATE/sticker.yml`,
   which the blank `yours` sticker links to; the skill says how theirs differ.
+  A sticker held up puts `#sticker-<file name>` in the address, and a page opened
+  there holds it up (`homeStickers.js`), so `/#sticker-yours` is the link to share.
 - Runtime JS: `theme.js`, `homeInteractions.js`, homepage `homeCats.js` (kittens)
   and `homePixel.js` (kittens' scroll glance), and legacy-page
   `publications.js`. Homepage profile icons are Bootstrap Icons font glyphs.
