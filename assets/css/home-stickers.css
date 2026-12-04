@@ -46,7 +46,7 @@
   --oy: 0;
   position: relative;
   width: calc(280 * var(--mm));
-  height: calc(172 * var(--mm));
+  height: calc(250 * var(--mm));
   margin: 48px auto 0;
   padding: 0;
   list-style: none;
@@ -64,7 +64,7 @@
     right: 0;
     bottom: 0;
     width: calc(272 * var(--mm));
-    height: calc(164 * var(--mm));
+    height: calc(242 * var(--mm));
     margin: 0;
     overflow: clip;
   }
