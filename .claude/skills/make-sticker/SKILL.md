@@ -155,6 +155,25 @@ Fix at the cleaning step and re-run rather than retouching the finished file. Th
 show Jimmy the sheet. He picks the stickers by hand, so say plainly which ones are
 rebuilt and from which assets.
 
+## A friend's sticker
+
+Friends send theirs through the "Add a sticker" issue form
+(`.github/ISSUE_TEMPLATE/sticker.yml`), which the blank `yours` sticker in the pile
+links to. The issue gives the picture, the line for the back, a name and perhaps a
+link. Such a sticker differs from Jimmy's own in four ways:
+
+- **The back is the friend's line,** not Jimmy's: use it as sent, signed with their
+  name as the quotes are ("… — Pat"). Show Jimmy any edit before making it.
+- **Their original stays out of the repository.** Work from a copy outside it and keep
+  only the cleaned art in `stickers/src/`; give `--source` the issue's URL.
+- **It is marked as theirs** as Rachel's is: `data-name` is their name, and a hidden
+  `.pin-note` holds the link if they gave one.
+- **Jimmy places it** and decides whether it goes up at all. Downloading the picture
+  from the issue needs his go-ahead like any other file.
+
+Commit with a `Co-authored-by` line for the friend, and answer the issue with the
+link once it is live.
+
 ## Worked examples (the first five)
 
 - `ikon-pass` — yellow art already on transparency: `finish` only, 80 mm.

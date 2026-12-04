@@ -1,0 +1,45 @@
+name: Add a sticker
+description: Send a picture and one line, and I will cut it into a sticker for the corner of xingjianz.com.
+title: 'Sticker: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for adding to the pile. Send a picture and a line for the back; I cut it
+        to match the others, find it a place and tell you here when it is up.
+  - type: textarea
+    id: image
+    attributes:
+      label: The picture
+      description: Drag one image in. Bigger is sharper, and any background is fine, since I cut it out.
+    validations:
+      required: true
+  - type: input
+    id: note
+    attributes:
+      label: The line on the back
+      description: One sentence in your own words, signed with your name when the sticker is turned over.
+      placeholder: Too many mountains, never enough powder days.
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Your name as it should appear
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: A link for your name
+      description: Optional. Your own site or profile.
+      placeholder: https://
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you send
+      options:
+        - label: I made this picture or am allowed to share it.
+          required: true
+        - label: I know it will be public, and that Jimmy may trim it, lightly edit the line, or not use it.
+          required: true

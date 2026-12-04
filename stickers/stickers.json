@@ -191,5 +191,17 @@
     "source": "stickers/src/rachel.art.png",
     "ink": true,
     "story": "The best product designer I know is looking for her next role."
+  },
+  {
+    "slug": "yours",
+    "file": "assets/images/stickers/yours.png",
+    "width": 322,
+    "height": 322,
+    "widthMm": 40.2,
+    "borderMm": 2.5,
+    "alt": "Blank sticker waiting for a friend’s",
+    "source": "stickers/src/yours.svg",
+    "coat": "matte",
+    "story": "This spot is yours."
   }
 ]

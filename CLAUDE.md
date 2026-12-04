@@ -34,6 +34,8 @@ or plain `jekyll serve`, which bypass the prebuild.
 - Fonts: exact local Source Sans 3 and Bootstrap Icons files; preserve metrics.
   The sticker backs are written in Nothing You Could Do (`home-stickers.css`); each
   line is the button's `data-note` in `index.html`, mirrored as `story` in the manifest.
+  Friends send stickers through the issue form `.github/ISSUE_TEMPLATE/sticker.yml`,
+  which the blank `yours` sticker links to; the skill says how theirs differ.
 - Runtime JS: `theme.js`, `homeInteractions.js`, homepage `homeCats.js` (kittens)
   and `homePixel.js` (kittens' scroll glance), and legacy-page
   `publications.js`. Homepage profile icons are Bootstrap Icons font glyphs.
