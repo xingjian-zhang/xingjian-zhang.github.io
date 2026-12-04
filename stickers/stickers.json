@@ -254,5 +254,16 @@
     "borderMm": 2.5,
     "alt": "Sticker of Milka the tuxedo cat with both paws up",
     "source": "stickers/src/milka.art.png"
+  },
+  {
+    "slug": "still-cat",
+    "file": "assets/images/stickers/still-cat.png",
+    "width": 481,
+    "height": 335,
+    "widthMm": 60.1,
+    "borderMm": 2.5,
+    "alt": "Sticker of two cats in pompom hats",
+    "source": "https://github.com/xingjian-zhang/xingjian-zhang.github.io/issues/3",
+    "story": "Still cat wears a hat. — Lanjun"
   }
 ]
