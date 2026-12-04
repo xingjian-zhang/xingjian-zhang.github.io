@@ -203,5 +203,56 @@
     "source": "stickers/src/yours.svg",
     "coat": "matte",
     "story": "Send me a picture and one line. I’ll cut it into a sticker and stick it here, with your name on it."
+  },
+  {
+    "slug": "ginger",
+    "file": "assets/images/stickers/ginger.png",
+    "width": 360,
+    "height": 434,
+    "widthMm": 45,
+    "borderMm": 2.5,
+    "alt": "Ginger the cat sticker",
+    "source": "https://github.com/xingjian-zhang/xingjian-zhang.github.io/issues/2",
+    "story": "Ginger is a lion — Dinan"
+  },
+  {
+    "slug": "two-kittens",
+    "file": "assets/images/stickers/two-kittens.png",
+    "width": 402,
+    "height": 353,
+    "widthMm": 50.2,
+    "borderMm": 2.5,
+    "alt": "Sticker of two kittens in a cat bed",
+    "source": "stickers/src/two-kittens.art.png"
+  },
+  {
+    "slug": "ginger-and-friend",
+    "file": "assets/images/stickers/ginger-and-friend.png",
+    "width": 402,
+    "height": 411,
+    "widthMm": 50.2,
+    "borderMm": 2.5,
+    "alt": "Sticker of a friend with Ginger the cat",
+    "source": "stickers/src/ginger-and-friend.art.png"
+  },
+  {
+    "slug": "golden-carry",
+    "file": "assets/images/stickers/golden-carry.png",
+    "width": 338,
+    "height": 466,
+    "widthMm": 42.2,
+    "borderMm": 2.5,
+    "alt": "Sticker of a friend carrying a golden retriever",
+    "source": "stickers/src/golden-carry.art.png"
+  },
+  {
+    "slug": "tuxedo-cat",
+    "file": "assets/images/stickers/tuxedo-cat.png",
+    "width": 369,
+    "height": 397,
+    "widthMm": 46.1,
+    "borderMm": 2.5,
+    "alt": "Sticker of a tuxedo cat with both paws up",
+    "source": "stickers/src/tuxedo-cat.art.png"
   }
 ]
