@@ -2,10 +2,6 @@ import { test, expect } from '@playwright/test';
 import { pair } from './helpers.mjs';
 for (const route of [
   '/',
-  '/pages/research.html',
-  '/pages/experience.html',
-  '/pages/projects.html',
-  '/pages/misc.html',
   '/ai-coding-setup/',
 ]) {
   test(`content and links ${route}`, async ({ browser, browserName }) => {

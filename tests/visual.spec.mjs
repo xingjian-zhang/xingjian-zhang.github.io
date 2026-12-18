@@ -2,10 +2,6 @@ import { test } from '@playwright/test';
 import { pair, capture, identical } from './helpers.mjs';
 const routes = [
   '/',
-  '/pages/research.html',
-  '/pages/experience.html',
-  '/pages/projects.html',
-  '/pages/misc.html',
   '/ai-coding-setup/',
 ];
 for (const route of routes)

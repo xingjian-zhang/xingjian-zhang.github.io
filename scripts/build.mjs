@@ -15,7 +15,6 @@ export async function build({
   await mkdir(stage, { recursive: true });
   for (const path of [
     'index.html',
-    'pages',
     'assets',
     'components',
     '_layouts',
@@ -40,10 +39,6 @@ export async function build({
   );
   for (const path of [
     'index.html',
-    'pages/research.html',
-    'pages/experience.html',
-    'pages/projects.html',
-    'pages/misc.html',
     '_layouts/default.html',
   ]) {
     let html = await readFile(`${stage}/${path}`, 'utf8');
@@ -60,10 +55,7 @@ export async function build({
         '<div id="publications-list"></div>',
         `<div id="publications-list">${publicationHtml(pubs, path === 'index.html')}</div>`,
       );
-      html =
-        path === 'pages/research.html'
-          ? html.replace('assets/js/main.js', 'assets/js/publications.js')
-          : html.replace(/^.*<script src="[^"]*main\.js"><\/script>\n/gm, '');
+      html = html.replace(/^.*<script src="[^"]*main\.js"><\/script>\n/gm, '');
     }
     if (components && /id="(?:header|topnav|footer)-placeholder"/.test(html))
       throw new Error(`Unresolved component in ${path}`);
