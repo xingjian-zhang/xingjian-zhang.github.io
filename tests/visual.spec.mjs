@@ -1,9 +1,6 @@
 import { test } from '@playwright/test';
 import { pair, capture, identical } from './helpers.mjs';
-const routes = [
-  '/',
-  '/ai-coding-setup/',
-];
+const routes = ['/', '/ai-coding-setup/'];
 for (const route of routes)
   for (const width of [390, 607, 1440])
     for (const theme of ['light', 'dark']) {

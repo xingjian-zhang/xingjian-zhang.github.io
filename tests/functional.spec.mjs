@@ -125,4 +125,3 @@ test('toggling back to the system theme resumes following the system', async ({
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(html).toHaveAttribute('data-theme', 'dark');
 });
-

@@ -1,9 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { pair } from './helpers.mjs';
-for (const route of [
-  '/',
-  '/ai-coding-setup/',
-]) {
+for (const route of ['/', '/ai-coding-setup/']) {
   test(`content and links ${route}`, async ({ browser, browserName }) => {
     await pair(browser, browserName, 'light', 1440, route, async (pages) => {
       const contracts = await Promise.all(

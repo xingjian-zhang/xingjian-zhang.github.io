@@ -37,10 +37,7 @@ export async function build({
   const pubs = publicationEntries(
     await readFile(`${source}/assets/data/publications.bib`, 'utf8'),
   );
-  for (const path of [
-    'index.html',
-    '_layouts/default.html',
-  ]) {
+  for (const path of ['index.html', '_layouts/default.html']) {
     let html = await readFile(`${stage}/${path}`, 'utf8');
     if (components) {
       for (const [name, partial] of Object.entries(partials))
